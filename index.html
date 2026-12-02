@@ -922,6 +922,7 @@ h2.in .k,.in>.k,.in .k{color:var(--ink);text-shadow:none}
     <video id="v-video" controls muted loop playsinline></video>
     <div class="row">
       <a class="btn sm" id="v-want" href="#" target="_blank" rel="noopener">Quiero uno así</a>
+      <button class="btn sm ghost" id="v-next" hidden>Ver otro →</button>
       <button class="btn sm ghost" id="v-close">Cerrar</button>
     </div>
   </div>
@@ -931,19 +932,12 @@ h2.in .k,.in>.k,.in .k{color:var(--ink);text-shadow:none}
 
 <script>
 const WORKS=[
-  {f:"cine",t:"Cine con IA",src:"v/cine.mp4"},
-  {f:"motion",t:"Motion graphics",src:"v/motion.mp4"},
-  {f:"comercial",t:"Comerciales",src:"v/comerciales.mp4"},
+  {f:"cine",t:"Cine con IA",src:"v/prev-cine.mp4",list:[["v/presentacion-v5.mp4",0]]},
+  {f:"motion",t:"Motion graphics",src:"v/prev-motion.mp4",list:[["v/muestra-a-texto.mp4",1],["v/muestra-b-camara.mp4",1]]},
+  {f:"comercial",t:"Comerciales",src:"v/prev-comerciales.mp4",list:[["v/ad-freidora.mp4",1],["v/ad-holograma.mp4",1]]},
   {f:"clip",t:"Videoclips",src:"v/clip.mp4"},
-  {f:"edicion",t:"Edición",src:"v/edicion.mp4"},
-  {f:"redes",t:"Redes",src:"v/redes.mp4",full:"v/redes-vertical.mp4",tall:true},
-  {f:"comercial",t:"Anuncio para Meta · Kit Gastronómico",src:"v/ad-freidora.mp4",tall:true,v:true},
-  {f:"comercial",t:"Anuncio con personaje 3D",src:"v/ad-holograma.mp4",tall:true,v:true},
-  {f:"cine",t:"Presentación de Gianedita",src:"v/presentacion-v5.mp4"},
-  {f:"motion",t:"Efectos de texto y gráficos",src:"v/muestra-a-texto.mp4",tall:true,v:true},
-  {f:"motion",t:"Efectos de cámara",src:"v/muestra-b-camara.mp4",tall:true,v:true},
-  {f:"motion",t:"Vos + el mundo",src:"v/muestra-c-vos.mp4",tall:true,v:true},
-  {f:"edicion",t:"Efectos de edición",src:"v/muestra-d-edicion.mp4",tall:true,v:true}
+  {f:"edicion",t:"Edición",src:"v/prev-edicion.mp4",list:[["v/muestra-d-edicion.mp4",1]]},
+  {f:"redes",t:"Redes",src:"v/prev-redes.mp4",list:[["v/muestra-c-vos.mp4",1],["v/redes-vertical.mp4",1]]}
 ];
 const wa=t=>"https://wa.me/?text="+encodeURIComponent("Hola! Vi tu trabajo de "+t+" y quiero algo así");
 const grid=document.getElementById("grid");
@@ -982,10 +976,14 @@ document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click"
 const viewer=document.getElementById("viewer"), vv=document.getElementById("v-video");
 grid.addEventListener("click",e=>{
   const s=e.target.closest(".shot"); if(!s) return;
-  const w=WORKS[s.dataset.i];
-  vv.src=w.full||w.src; vv.poster=(w.full||w.src).replace(".mp4",".jpg"); vv.classList.toggle("tall",!!w.tall); vv.muted=false; document.getElementById("v-want").href=wa(w.t);
-  viewer.hidden=false; vv.play().catch(()=>{}); document.getElementById("v-close").focus();
+  cur=WORKS[s.dataset.i]; ci=0; showCur();
 });
+let cur=null,ci=0; const vnext=document.getElementById("v-next");
+function showCur(){const L=cur.list||[[cur.src,cur.tall?1:0]]; const [src,tall]=L[ci%L.length];
+  vv.src=src; vv.poster=src.replace(".mp4",".jpg"); vv.classList.toggle("tall",!!tall); vv.muted=false; document.getElementById("v-want").href=wa(cur.t);
+  vnext.hidden=L.length<2; vnext.textContent="Ver otro ("+(ci%L.length+1)+"/"+L.length+") →";
+  viewer.hidden=false; vv.play().catch(()=>{}); document.getElementById("v-close").focus()}
+vnext.addEventListener("click",()=>{ci++;showCur()});
 function closeViewer(){viewer.hidden=true;vv.pause()}
 document.getElementById("v-close").addEventListener("click",closeViewer);
 viewer.addEventListener("click",e=>{if(e.target===viewer)closeViewer()});
