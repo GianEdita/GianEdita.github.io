@@ -181,6 +181,7 @@ section{text-align:center}
 .faq summary::after{content:"+";font-family:var(--f-mono);color:var(--acc);font-size:22px;transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{color:var(--muted);padding-bottom:18px;max-width:60ch}
+.faq-ask{margin-top:14px;color:var(--muted)}.faq-ask a{color:var(--acc);font-weight:700;text-decoration:none}
 /* 09 tres toques */
 .taps{width:100%;max-width:640px;display:grid;gap:20px}
 .q{display:grid;gap:10px}
@@ -610,7 +611,7 @@ h2.in .k,.in>.k,.in .k{color:var(--ink);text-shadow:none}
             <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
         </button>
-        <a class="door" id="door-portfolio" href="#">
+        <a class="door" id="door-portfolio" href="https://drive.google.com/drive/folders/1rLaniUMXZURCN-ZE4vjArNQOyikd-sow" target="_blank" rel="noopener">
           <video preload="none" data-auto data-src="v/clip.mp4" muted loop playsinline aria-hidden="true"></video>
           <span class="in">
             <h3>Ver todo lo que hago</h3>
@@ -703,25 +704,19 @@ h2.in .k,.in>.k,.in .k{color:var(--ink);text-shadow:none}
   <section class="has-img" aria-labelledby="t-rules">
     <div class="bgimg dim" style="--img:url(img/veo/mate-gourd-on-desk.jpg)" aria-hidden="true"></div>
     <div class="wrap sec">
-      <h2 id="t-rules">Reglas <span class="k">de la casa.</span></h2>
-      <p class="hand">y las cumplo, eh · abajo, las preguntas de siempre</p>
-      <div class="rules">
-        <div><em>Regla 1</em><b>Contesto en el día.</b><span>No te dejo en visto.</span></div>
-        <div><em>Regla 2</em><b>Un precio. Uno.</b><span>Lo que te digo es lo que pagás.</span></div>
-        <div><em>Regla 3</em><b>Nada sin tu OK.</b><span>Ves el storyboard antes de que se genere un solo frame.</span></div>
-        <div><em>Regla 4</em><b>El video es tuyo.</b><span>Derechos de uso y archivos en todos los formatos.</span></div>
-        <div><em>Regla 5</em><b>Factura, como corresponde.</b><span>Para que tu contador no me odie.</span></div>
-        <div><em>Regla 6</em><b>Fecha que doy, fecha que cumplo.</b><span>Y si me atraso, te aviso antes, no después.</span></div>
+      <h2 id="t-rules">Reglas <span class="k">y preguntas.</span></h2>
+      <p class="hand">tocá la que te interese</p>
+      <div class="faq">
+        <details><summary>¿Es caro?</summary><p>Menos que un rodaje. Bastante menos. Te paso un precio cerrado: lo que te digo es lo que pagás.</p></details>
+        <details><summary>¿Y si no me gusta?</summary><p>Nada se genera sin tu OK. Ves y aprobás el storyboard antes de que exista un solo frame.</p></details>
+        <details><summary>¿Se nota que es IA?</summary><p>Si está mal hecho, sí. Por eso lo termino a mano.</p></details>
+        <details><summary>¿Cuándo lo tengo?</summary><p>Fecha que doy, fecha que cumplo. Y si me atraso, te aviso antes, no después.</p></details>
+        <details><summary>¿Puedo usarlo en anuncios?</summary><p>Para eso está. El video es tuyo: derechos de uso y archivos en todos los formatos.</p></details>
+        <details><summary>¿Me contestás rápido?</summary><p>Contesto en el día. No te dejo en visto.</p></details>
+        <details><summary>¿Hacés factura?</summary><p>Sí, como corresponde. Para que tu contador no me odie.</p></details>
+        <details><summary>¿Trabajás con agencias?</summary><p>Sí. Yo produzco, ellos se llevan los aplausos.</p></details>
       </div>
-      <h3 class="sub" id="t-faq">Lo que todos preguntan.</h3>
-      <div class="rules qa">
-        <div><em>Pregunta 1</em><b>¿Es caro?</b><span>Menos que un rodaje. Bastante menos. Te paso un número cerrado y listo.</span></div>
-        <div><em>Pregunta 2</em><b>¿Se nota que es IA?</b><span>Si está mal hecho, sí. Por eso lo termino a mano.</span></div>
-        <div><em>Pregunta 3</em><b>¿Y si no me gusta?</b><span>Antes de producir ves y aprobás el storyboard. Las sorpresas, para los cumpleaños.</span></div>
-        <div><em>Pregunta 4</em><b>¿Puedo usarlo en anuncios?</b><span>Para eso está. Te lo doy en todos los formatos y con derechos de uso.</span></div>
-        <div><em>Pregunta 5</em><b>¿Trabajás con agencias?</b><span>Sí. Yo produzco, ellos se llevan los aplausos.</span></div>
-        <div class="ask"><em>¿Otra?</em><b>Preguntame a mí.</b><span><a href="https://wa.me/?text=Hola!%20Tengo%20una%20pregunta" target="_blank" rel="noopener">Escribime por WhatsApp →</a></span></div>
-      </div>
+      <p class="faq-ask">¿Otra? <a href="https://wa.me/?text=Hola!%20Tengo%20una%20pregunta" target="_blank" rel="noopener">Preguntame por WhatsApp →</a></p>
     </div>
   </section>
 
@@ -985,7 +980,7 @@ const wel=document.getElementById("welcome"),wv=wel.querySelector(".vfg"),sndT=d
 function welToggle(){if(wv.muted){wv.muted=false;wv.currentTime=0;wv.loop=false;wv.play().catch(()=>{});wel.classList.add("on");sndT.textContent="Tocá para silenciar"}else{wv.muted=true;wv.loop=true;wel.classList.remove("on");sndT.textContent="Tocá para escucharlo"}}
 wel.addEventListener("click",welToggle);wel.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();welToggle()}});
 wv.addEventListener("ended",()=>{wv.muted=true;wv.loop=true;wv.play().catch(()=>{});wel.classList.remove("on");sndT.textContent="Tocá para escucharlo"});
-document.getElementById("door-portfolio").addEventListener("click",e=>{e.preventDefault();say("Acá va el link a tu portfolio completo.")});
+
 
 
 document.querySelectorAll("[data-want]").forEach(a=>a.href="https://wa.me/?text="+encodeURIComponent("Hola! Quiero "+a.dataset.want));
@@ -1096,7 +1091,7 @@ const tc=document.getElementById("tc"), t0=performance.now();
 
 
 // v25: etiquetas de escena (idea 6) + palabras que suben (idea 3)
-(()=>{const lab={"t-doors":"Qué buscás","t-taps":"Arrancamos","t-org":"Con quién hablás","t-vs":"Cómo trabajo","t-rules":"Reglas","t-clock":"Paso a paso","t-rev":"Reseñas","t-end":"Tu turno","t-who":"Detrás de la web"};
+(()=>{const lab={"t-doors":"Qué buscás","t-taps":"Arrancamos","t-org":"Con quién hablás","t-vs":"Cómo trabajo","t-rules":"Reglas y preguntas","t-clock":"Paso a paso","t-rev":"Reseñas","t-end":"Tu turno","t-who":"Detrás de la web"};
 let n=0;document.querySelectorAll("#inicio h2[id]").forEach(h=>{const t=lab[h.id];if(!t)return;n++;const e=document.createElement("span");e.className="eyeb";e.textContent=String(n).padStart(2,"0")+" · "+t;h.before(e)});
 let wi=0;document.querySelectorAll("#inicio h2[id]:not(.fillt):not(.big10)").forEach(h=>{[...h.childNodes].forEach(nd=>{if(nd.nodeType!==3||!nd.textContent.trim())return;const f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const o=document.createElement("span");o.className="wd";const i=document.createElement("span");i.textContent=w;o.style.setProperty("--i",wi++%8);o.append(i);f.append(o)});nd.replaceWith(f)})})})();
 // v24: barra de progreso + aparecer al scrollear
