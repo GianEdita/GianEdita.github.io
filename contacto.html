@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="description" content="Gianedita, producción audiovisual: anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:title" content="Contacto · Gianedita">
+<meta property="og:description" content="Anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:image" content="https://gianedita.github.io/thumb.jpg">
+<meta property="og:url" content="https://gianedita.github.io/contacto.html">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<title>Contacto · Gianedita</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#010403;--ink:#E6F2EE;--mut:rgba(230,242,238,.56);--neon:#00FF9C;--line:rgba(63,216,194,.22);--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;--fu:"Unbounded","Arial Black",sans-serif}
+html,body{height:100%}html{background:var(--bg)}body{background:var(--bg);color:var(--ink);font:400 14px/1.55 var(--fm);overflow:hidden}
+a{color:inherit}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#rain{opacity:.16}#portal{z-index:1}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 55% at var(--vx,50%) var(--vy,50%),transparent 0,rgba(1,4,3,.35) 45%,rgba(1,4,3,.92) 80%,#010403 100%)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) max(22px,6vw) 14px max(22px,6vw)}
+.mk{font:900 13px var(--fu);letter-spacing:.06em;color:var(--neon);text-decoration:none}
+.menu{display:flex;gap:8px;font-size:11px;letter-spacing:.08em;white-space:nowrap}.menu a{text-decoration:none;opacity:.75}.menu a:hover{opacity:1;color:var(--neon)}.menu a.on{color:var(--neon);opacity:1}.menu i{color:var(--mut);font-style:normal}
+main{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:22px;padding:calc(70px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:center}
+.lab{font:700 11px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--neon)}
+h1{margin:0;font:900 clamp(34px,7vw,92px)/.92 var(--fu);text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 0 40px #000}h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 30px rgba(0,255,156,.45)}
+.chat{width:min(460px,100%);background:rgba(4,12,10,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(0,255,156,.08)}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.ch .av{width:30px;height:30px;border-radius:50%;background:var(--neon);color:#00140c;display:grid;place-items:center;font:900 12px var(--fu)}.ch b{font:500 13px var(--fu)}.ch small{display:block;color:var(--neon);font-size:10px;letter-spacing:.12em}
+.msgs{height:min(240px,30svh);overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+.b{max-width:80%;padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .35s;flex:none}
+.b.show{opacity:1;transform:none}.b.c{align-self:flex-end;background:#15322a;border-bottom-right-radius:4px}.b.g{align-self:flex-start;background:rgba(0,255,156,.12);border:1px solid rgba(0,255,156,.4);border-bottom-left-radius:4px}
+.dots{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;flex:none}.dots i{width:6px;height:6px;border-radius:50%;background:var(--neon);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#0a1a16;border:1px solid var(--line);border-radius:30px;padding:11px 16px;outline:none}input:focus{border-color:var(--neon)}input::placeholder{color:var(--mut)}
+button{font:700 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;padding:0 18px;border-radius:30px;border:0;background:var(--neon);color:#00140c;cursor:pointer;white-space:nowrap;animation:pu 1.8s ease-out infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(0,255,156,.55)}100%{box-shadow:0 0 0 18px rgba(0,255,156,0)}}
+.alt{color:var(--mut);font-size:11px}
+@media(max-width:600px){.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}main{gap:16px}}
+</style>
+
+<canvas id="rain" aria-hidden="true"></canvas><canvas id="portal" aria-hidden="true"></canvas><div class="vig" id="vig"></div>
+<header class="top"><a class="mk" href="./" target="_blank" rel="noopener">GIANEDITA</a>
+<nav class="menu"><a href="./" target="_blank" rel="noopener">trabajos</a><i>/</i><a id="ls" href="#" target="_blank" rel="noopener">servicios</a><i>/</i><a id="lc" href="#" target="_blank" rel="noopener">cotizá</a><i>/</i><a class="on" href="#">contacto</a></nav></header>
+<main><span class="lab">contacto</span><h1>Contame<br><em>tu idea</em></h1>
+<div class="chat"><div class="ch"><span class="av">G</span><div><b>Gianedita</b><small id="stt">en línea</small></div></div><div class="msgs" id="msgs"></div>
+<form id="f"><input id="in" placeholder="Escribí tu idea acá…" aria-label="Tu idea" autocomplete="off"><button type="submit">Enviar</button></form></div>
+<span class="alt">Se abre WhatsApp con tu mensaje listo. Te respondo en el día.</span></main>
+
+<script>
+{
+const LINKS={ser:'servicios.html',cot:'cotiza.html'};document.getElementById('ls').href=LINKS.ser;document.getElementById('lc').href=LINKS.cot;
+const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* very dark rain */
+const rc=document.getElementById('rain'),rx=rc.getContext('2d');let cols=[];const fs=16;
+function rs(){rc.width=innerWidth;rc.height=innerHeight;cols=Array(Math.ceil(rc.width/fs)).fill(0).map(()=>Math.random()*-60)}rs();addEventListener('resize',rs);
+setInterval(()=>{rx.fillStyle='rgba(1,4,3,.12)';rx.fillRect(0,0,rc.width,rc.height);rx.fillStyle='#00FF9C';rx.font=fs+'px monospace';cols.forEach((y,i)=>{rx.fillText(CH[Math.random()*CH.length|0],i*fs,y*fs);cols[i]=y*fs>rc.height&&Math.random()>.975?0:y+1})},65);
+/* portal */
+const pc=document.getElementById('portal'),px=pc.getContext('2d');let W,H,mx=0,my=0,tx=0,ty=0;const rings=[];
+function rp(){const d=Math.min(2,devicePixelRatio);W=pc.width=innerWidth*d;H=pc.height=innerHeight*d}rp();addEventListener('resize',rp);
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+for(let i=0;i<22;i++)rings.push({z:i/22,r:Math.random()*6,s:Math.random()});
+const vig=document.getElementById('vig');
+(function loop(t){mx+=(tx-mx)*.04;my+=(ty-my)*.04;px.clearRect(0,0,W,H);const cx=W/2+mx*W*.18,cy=H*.5+my*H*.18;
+ vig.style.setProperty('--vx',(50+mx*18)+'%');vig.style.setProperty('--vy',(50+my*18)+'%');
+ rings.forEach(g=>{g.z-=.0022;if(g.z<=0){g.z=1;g.r=Math.random()*6;g.s=Math.random()}const k=1-g.z,R=k**2.4*Math.max(W,H)*.85+10,n=Math.max(12,Math.round(R/7)),sz=Math.max(7,R/18);
+  px.font=`700 ${sz}px "JetBrains Mono",monospace`;const a=Math.min(1,k*1.4)*(g.z<.08?g.z/.08:1);
+  for(let j=0;j<n;j++){const an=j/n*Math.PI*2+g.r+t/(5000+g.s*4000)*(g.s>.5?1:-1);const bright=(j+((t/90)|0))%n<2;px.fillStyle=bright?`rgba(220,255,240,${a})`:`rgba(0,255,156,${a*.55})`;
+   px.fillText(CH[(j*7+(g.r*10|0))%CH.length],cx+Math.cos(an)*R,cy+Math.sin(an)*R*.92)}});
+ requestAnimationFrame(loop)})(0);
+/* chat demo */
+const M=document.getElementById('msgs'),stt=document.getElementById('stt');let stop=false;
+const CHAT=[['c','Hola! Tengo un local de hamburguesas y quiero un video 🍔'],['g','¡Buenísimo! ¿Es para redes o para anuncio pago?'],['c','Anuncio pago, de 30 segundos'],['g','Perfecto. Hoy te paso un precio estimado y 2 ideas 👌'],['c','Y si es un informe histórico?'],['g','También: recreo la época y los próceres con IA 🎬']];
+function add(w,t){const b=document.createElement('div');b.className='b '+w;b.textContent=t;M.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));const bs=M.querySelectorAll('.b');if(bs.length>6)bs[0].remove();return b}
+async function typingDots(ms){const d=document.createElement('div');d.className='dots';d.innerHTML='<i></i><i></i><i></i>';M.appendChild(d);stt.textContent='escribiendo…';await wait(ms);d.remove();stt.textContent='en línea'}
+(async()=>{await wait(700);for(let r=0;!stop;r++){for(const [w,t] of CHAT){if(stop)return;if(w==='g')await typingDots(1100);if(stop)return;add(w,t);await wait(1500)}await wait(2600);if(!stop)M.querySelectorAll('.b').forEach(b=>b.remove())}})();
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('in').value.trim();if(!v)return;stop=true;M.querySelectorAll('.dots').forEach(d=>d.remove());
+ add('c',v);document.getElementById('in').value='';await typingDots(900);add('g','¡Genial! Te abro WhatsApp con tu idea así seguimos ahí 👇');
+ const a=document.createElement('a');a.href='https://wa.me/5491134492100?text='+encodeURIComponent('Hola! Vi tu web. Mi idea: '+v);a.target='_blank';a.rel='noopener';a.textContent='Abrir WhatsApp →';a.className='b g show';a.style.textDecoration='none';a.style.fontWeight='700';M.appendChild(a)});
+}
+</script>
+<script>/* links internos en la misma pestaña */document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target]');if(a&&a.host===location.host)a.removeAttribute('target')},true)</script>
+</body></html>

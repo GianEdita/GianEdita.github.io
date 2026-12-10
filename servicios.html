@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="description" content="Gianedita, producción audiovisual: anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:title" content="Servicios · Gianedita">
+<meta property="og:description" content="Anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:image" content="https://gianedita.github.io/thumb.jpg">
+<meta property="og:url" content="https://gianedita.github.io/servicios.html">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<title>Servicios · Gianedita</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--gx:max(22px,6vw,env(safe-area-inset-left,0px));--bg:#04100c;--ink:#F2FFF9;--mut:rgba(242,255,249,.78);--neon:#00FF9C;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;--fu:"Unbounded","Arial Black",sans-serif}
+html{background:var(--bg)}body{background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--fm)}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--gx) 14px var(--gx);background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.mk{font:900 13px var(--fu);letter-spacing:.06em;color:var(--neon);text-decoration:none}
+.menu{display:flex;gap:8px;font-size:11px;letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 8px #000}.menu a{text-decoration:none;opacity:.85}.menu a:hover{opacity:1;color:var(--neon)}.menu a.on{color:var(--neon);opacity:1}.menu i{color:var(--mut);font-style:normal}
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.track{position:absolute;inset:0;display:flex;will-change:transform}
+.pn{position:relative;flex:none;width:100vw;height:100%;overflow:hidden;background:var(--bg)}
+.pn .bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
+.pn .blur{filter:blur(28px) saturate(1.2);opacity:.75;transform:scale(1.2)}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 20%,transparent 38%,rgba(0,0,0,.92) 100%);pointer-events:none}
+.phones{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:2.5vw;padding-bottom:12svh;z-index:1}
+.phones div{position:relative;height:56svh;aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.6)}
+.phones div:nth-child(2){height:64svh;box-shadow:0 0 0 2px var(--neon),0 0 40px rgba(0,255,156,.4)}
+.phones img,.phones video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx{position:absolute;z-index:2;left:var(--gx);right:var(--gx);bottom:calc(8svh + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:14px;align-items:end}
+.tx h2{grid-column:1;margin:0;font:900 clamp(30px,5.4vw,84px)/.9 var(--fu);text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.tx .pr{grid-column:2;grid-row:1;text-align:right;font:900 clamp(26px,3.4vw,52px)/.9 var(--fu);color:var(--neon);white-space:nowrap;text-shadow:0 0 30px rgba(0,255,156,.45)}
+.tx .pr small{font:400 11px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-right:10px;vertical-align:middle;text-shadow:none}
+.tx p{grid-column:1;grid-row:2;margin:0;color:var(--mut);font-size:clamp(13px,1.25vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 10px rgba(0,0,0,.7);align-self:center}
+.tx .btn{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+.btn{display:inline-block;font:700 11px var(--fm);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border-radius:40px;border:1px solid var(--neon);background:var(--neon);color:#00140c;white-space:nowrap}.btn.o{background:rgba(0,0,0,.25);color:var(--neon)}
+.hud{position:absolute;z-index:5;left:var(--gx);right:var(--gx);top:calc(64px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;color:var(--mut);text-shadow:0 1px 8px #000}
+.hud b{font:900 20px var(--fu);color:var(--ink);letter-spacing:0}.hud .bar{flex:1;max-width:220px;height:2px;background:rgba(255,255,255,.2);position:relative}.hud .bar i{position:absolute;inset:0;background:var(--neon);box-shadow:0 0 8px var(--neon);transform-origin:left;transform:scaleX(0)}
+.hint{position:absolute;z-index:5;right:var(--gx);top:calc(64px + env(safe-area-inset-top,0px));font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);transition:opacity .5s;text-shadow:0 1px 8px #000}
+.end{display:grid;place-content:center;text-align:center;gap:22px;padding:0 max(20px,6vw)}
+.end .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.end .mosaic img{width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(1.1);opacity:.55;transform:scale(1.1)}
+.end:after{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.2))}
+.end .c{position:relative;z-index:2;display:grid;gap:20px;justify-items:center}
+.end h2{margin:0;font:900 clamp(30px,6vw,84px)/.95 var(--fu);text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)}.end h2 em{font-style:normal;color:var(--neon)}
+.end p{margin:0;color:var(--mut);max-width:44ch}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:760px){.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}.hint{display:none}
+ .tx{grid-template-columns:1fr;row-gap:10px}.tx h2,.tx .pr,.tx p,.tx .btn{grid-column:1;grid-row:auto;text-align:left;justify-self:start}.tx p{white-space:normal}
+ .phones div{height:auto;width:25vw}.phones div:nth-child(2){height:auto;width:30vw}.phones{padding-bottom:22svh;gap:3vw}
+ .tx h2{font-size:7vw}.end h2{font-size:clamp(24px,7.4vw,84px)}}
+</style>
+
+<header class="top"><a class="mk" href="./" target="_blank" rel="noopener">GIANEDITA</a>
+<nav class="menu"><a href="./" target="_blank" rel="noopener">trabajos</a><i>/</i><a class="on" href="#">servicios</a><i>/</i><a class="lc" href="#" target="_blank" rel="noopener">cotizá</a><i>/</i><a class="lk" href="#" target="_blank" rel="noopener">contacto</a></nav></header>
+
+<section class="stage" id="st" style="height:560svh"><div class="pin">
+<div class="hud"><b id="now">01</b><span>/ 04</span><span class="bar"><i id="bar"></i></span><span id="cat">servicios</span></div>
+<div class="hint" id="hint">scrolleá →</div>
+<div class="track" id="tr">
+ <article class="pn" data-cat="anuncios"><img class="bg blur" src="v/ad-freidora.jpg" alt="">
+  <div class="phones"><div><img src="v/ad-holograma.jpg" alt="Anuncio holograma" data-v="v/ad-holograma.mp4"></div><div><img src="v/ad-freidora.jpg" alt="Anuncio freidora" data-v="v/ad-freidora.mp4"></div><div><img src="v/botella.jpg" alt="Anuncio botella" data-v="v/botella.mp4"></div></div>
+  <div class="tx"><h2>Anuncios</h2><div class="pr"><small>desde</small>USD 70</div><p>Videos cortos que frenan el scroll y venden.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
+ <article class="pn" data-cat="informes"><img class="bg" src="v/inf-sanmartin.jpg" alt="Informe San Martín" data-v="v/inf-sanmartin.mp4">
+  <div class="tx"><h2>Informes</h2><div class="pr"><small>desde</small>USD 130</div><p>Temas y noticias contados con imágenes de película.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
+ <article class="pn" data-cat="mapas animados"><img class="bg" src="v/mapas.jpg" alt="Mapa animado" data-v="v/mapas.mp4">
+  <div class="tx"><h2>Mapas animados</h2><div class="pr"><small>desde</small>USD 150</div><p>Rutas, batallas y datos que se dibujan solos.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
+ <article class="pn" data-cat="cine histórico"><img class="bg" src="v/historia.jpg" alt="Prócer antes y después" data-v="v/historia.mp4">
+  <div class="tx"><h2>Cine histórico</h2><div class="pr"><small>desde</small>USD 200</div><p>Próceres y escenas de época que vuelven a la vida.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
+ <article class="pn end" data-cat="contacto"><div class="mosaic"><img src="v/ad-holograma.jpg" alt=""><img src="v/inf-sanmartin.jpg" alt=""><img src="v/mapas.jpg" alt=""><img src="v/historia.jpg" alt=""><img src="v/botella.jpg" alt=""><img src="v/ad-freidora.jpg" alt=""></div>
+  <div class="c"><span class="lab">¿no sabés cuál te sirve?</span><h2>Te armo un<br><em>precio</em> en el día</h2><p>Contame qué querés lograr y te digo qué formato conviene.</p><div class="row"><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizá tu video</a><a class="btn o lk" href="#" target="_blank" rel="noopener">Escribime</a></div></div></article>
+</div></div></section>
+
+<script>
+{
+const LINKS={cot:'cotiza.html',con:'contacto.html'};
+document.querySelectorAll('.lc').forEach(a=>a.href=LINKS.cot);document.querySelectorAll('.lk').forEach(a=>a.href=LINKS.con);
+const st=document.getElementById('st'),tr=document.getElementById('tr'),pns=[...tr.children],bar=document.getElementById('bar'),now=document.getElementById('now'),cat=document.getElementById('cat'),hint=document.getElementById('hint');
+const media=pns.map(c=>[...c.querySelectorAll('[data-v]')]);let cur=0,live=-1;
+function vids(i){if(i===live)return;media.forEach((ms,k)=>ms.forEach(img=>{let v=img.nextElementSibling;if(k===i){if(!v||v.tagName!=='VIDEO'){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=img.dataset.v;v.className=img.className;img.after(v)}v.play().catch(()=>{})}else if(v&&v.tagName==='VIDEO')v.pause()}));live=i}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function frame(){const r=st.getBoundingClientRect(),len=st.offsetHeight-innerHeight;const p=clamp(-r.top/len);cur+=(p-cur)*.1;
+ const N=pns.length-1,tt=clamp(cur/.96)*N,ii=Math.min(N-1,Math.floor(tt)),ff=clamp((tt-ii-.3)/.55),pos=ii+ff*ff*(3-2*ff),vw=innerWidth;
+ tr.style.transform=`translate3d(${(-pos*vw).toFixed(1)}px,0,0)`;
+ pns.forEach((pn,i)=>{const off=i-pos;pn.querySelectorAll('.bg').forEach(m=>m.style.transform=`translate3d(${(off*vw*.28).toFixed(1)}px,0,0)${m.classList.contains('blur')?' scale(1.2)':''}`);const t=pn.querySelector('.tx,.c');if(t){t.style.opacity=(1-Math.min(1,Math.abs(off)*1.6)).toFixed(3);t.style.transform=`translate3d(${(off*vw*.12).toFixed(1)}px,0,0)`}});
+ const best=Math.round(pos);bar.style.transform=`scaleX(${(pos/N).toFixed(4)})`;now.textContent=String(Math.min(best+1,4)).padStart(2,'0');cat.textContent=pns[best].dataset.cat;hint.style.opacity=cur>.03?0:1;
+ document.querySelector('.hud').style.opacity=best===N?0:1;vids(best);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script>/* links internos en la misma pestaña */document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target]');if(a&&a.host===location.host)a.removeAttribute('target')},true)</script>
+</body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="description" content="Gianedita, producción audiovisual: anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:title" content="Cotizá tu video · Gianedita">
+<meta property="og:description" content="Anuncios, informes, mapas animados y cine histórico.">
+<meta property="og:image" content="https://gianedita.github.io/thumb.jpg">
+<meta property="og:url" content="https://gianedita.github.io/cotiza.html">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<title>Cotizá tu video · Gianedita</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020605;--ink:#E6F2EE;--mut:rgba(230,242,238,.56);--neon:#00FF9C;--acc:#3FD8C2;--line:rgba(63,216,194,.2);--card:#06100d;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;--fu:"Unbounded","Arial Black",sans-serif}
+html{background:var(--bg)}body{background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--fm);min-height:100svh}
+a{color:inherit}
+.eq{position:fixed;inset:auto 0 0 0;height:46svh;display:flex;align-items:flex-end;gap:3px;opacity:.07;pointer-events:none;z-index:0;padding-inline:3px}
+.eq i{flex:1;height:20%;background:linear-gradient(var(--neon),transparent);transition:height .35s cubic-bezier(.2,.8,.2,1)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,calc((100vw - 1240px)/2 + 18px)) 14px max(18px,calc((100vw - 1240px)/2 + 18px));background:linear-gradient(rgba(2,6,5,.9),transparent)}
+.mk{font:900 13px var(--fu);letter-spacing:.06em;color:var(--neon);text-decoration:none}
+.menu{display:flex;gap:8px;font-size:11px;letter-spacing:.08em;white-space:nowrap}.menu a{text-decoration:none;opacity:.75}.menu a:hover{opacity:1;color:var(--neon)}.menu a.on{color:var(--neon);opacity:1}.menu i{color:var(--mut);font-style:normal}
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding-block:96px 140px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lab{font:700 11px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--neon)}
+h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transform:uppercase;letter-spacing:-.03em}h1 em{font-style:normal;color:var(--neon)}
+.sub{margin:0 0 26px;color:var(--mut);max-width:56ch}
+.con{background:rgba(6,16,13,.86);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,3vw,30px) 26px;min-width:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.con .bar{display:flex;gap:7px;margin-bottom:18px}.con .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}.con .bar i:first-child{background:var(--neon)}
+.ln{display:flex;gap:10px;align-items:baseline;padding:4px 0;color:var(--mut);cursor:pointer;border-radius:6px}.ln:hover{background:rgba(0,255,156,.05)}
+.ln b{color:var(--neon);font-weight:400}.ln span{color:var(--ink)}.ln em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mut);opacity:0;transition:.2s}.ln:hover em{opacity:1}
+.q{margin-top:14px}.q p{margin:0 0 12px;color:var(--ink);font-size:15px}.q p b{color:var(--neon);font-weight:400}
+.cur{display:inline-block;width:.55em;height:1.05em;background:var(--neon);vertical-align:-2px;animation:bl 1s steps(1) infinite;margin-left:2px}@keyframes bl{50%{opacity:0}}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.op{font:inherit;color:var(--ink);text-align:left;background:#0a1a16;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;display:grid;gap:2px;transition:border-color .2s,background .2s}
+.op:hover{border-color:var(--neon)}.op[aria-pressed=true]{background:rgba(0,255,156,.12);border-color:var(--neon)}
+.op kbd{font:700 10px var(--fm);color:var(--neon)}.op small{color:var(--mut);font-size:11px}
+.go{margin-top:12px;font:700 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;padding:12px 18px;border-radius:30px;border:1px solid var(--neon);background:var(--neon);color:#00140c;cursor:pointer}
+.side{position:sticky;top:92px;display:grid;gap:14px}
+.price{background:rgba(6,16,13,.9);border:1px solid rgba(0,255,156,.4);border-radius:18px;padding:22px;position:relative;box-shadow:0 0 40px rgba(0,255,156,.08)}
+.price .big{font:900 clamp(34px,4vw,50px)/1 var(--fu);color:var(--neon);text-shadow:0 0 26px rgba(0,255,156,.4);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.price .per{color:var(--mut);font-size:11px}
+.lines{margin-top:16px;display:grid;gap:6px;font-size:12px}.lines div{display:flex;justify-content:space-between;gap:10px;color:var(--mut)}.lines div span:last-child{color:var(--ink);white-space:nowrap}
+.wa{display:block;text-align:center;font:700 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;padding:15px 18px;border-radius:40px;background:var(--neon);color:#00140c;text-decoration:none}
+.note{color:var(--mut);font-size:11px;text-align:center}
+.toasts{position:absolute;right:18px;top:-10px;pointer-events:none;width:0}
+.toast{position:absolute;right:0;top:0;white-space:nowrap;font:900 18px var(--fu);color:#00140c;background:var(--neon);padding:8px 14px;border-radius:30px;box-shadow:0 0 30px rgba(0,255,156,.6);animation:tf 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tf{0%{opacity:0;transform:translateY(16px) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.06)}22%{transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-56px)}}
+.mb{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr}.side{position:static}.price .lines{display:none}
+ .mb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(2,6,5,.95);border-top:1px solid rgba(0,255,156,.4)}
+ .mb b{font:900 24px var(--fu);color:var(--neon)}.mb .toasts{right:16px;top:-6px}.side .price{display:none}}
+@media(max-width:600px){.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}}
+</style>
+
+<div class="eq" id="eq" aria-hidden="true"></div>
+<header class="top"><a class="mk" href="./" target="_blank" rel="noopener">GIANEDITA</a>
+<nav class="menu"><a href="./" target="_blank" rel="noopener">trabajos</a><i>/</i><a id="ls" href="#" target="_blank" rel="noopener">servicios</a><i>/</i><a class="on" href="#">cotizá</a><i>/</i><a id="lk" href="#" target="_blank" rel="noopener">contacto</a></nav></header>
+
+<main>
+<section><span class="lab">cotizá</span><h1>Armá tu video, <em>mirá el precio</em></h1><p class="sub">Respondé con un clic o con el número del teclado. El precio se actualiza con cada respuesta y podés tocar cualquier línea para cambiarla.</p>
+<div class="con" aria-live="polite"><div class="bar"><i></i><i></i><i></i></div><div id="hist"></div><div id="ask"></div></div></section>
+<aside class="side"><div class="price"><div class="toasts" id="t1"></div><span class="lab">precio estimado</span><div class="big" id="tot">USD 0</div><div class="per" id="per">elegí qué video querés</div><div class="lines" id="lines"></div></div>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="note">Precio orientativo en dólares. Te lo confirmo en el día.</p></aside>
+</main>
+<div class="mb"><div class="toasts" id="t2"></div><div><span class="lab">precio estimado</span><br><b id="mtot">USD 0</b></div><a class="wa" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const LINKS={ser:'servicios.html',con:'contacto.html'};document.getElementById('ls').href=LINKS.ser;document.getElementById('lk').href=LINKS.con;
+const RATE=15,MARG=.25,FEE=.1,TOOLS=5,MP={kling:.12,seed:.38};
+const rnd=n=>n<100?Math.round(n/5)*5:Math.round(n/10)*10,pr=(h,ai)=>(h*RATE+ai)*(1+MARG)/(1-FEE);
+const STY=[{n:'Anuncio para redes',hF:2,h30:2,ai:.3,m:'kling'},{n:'Informe o explicativo',hF:3,h30:5,ai:.5,m:'kling'},{n:'Mapas animados',hF:4,h30:6,ai:.1,m:'kling'},{n:'Cine histórico',hF:4,h30:8,ai:1,m:'seed'}];
+const vc=(s,d)=>{const h=s.hF+s.h30*d/30,ai=d*s.ai*MP[s.m]*3+TOOLS;return rnd(pr(h,ai))};
+const EX=[['Subtítulos animados',1,0],['Versión en inglés',1.5,3],['Locución con voz IA',.5,2],['Avatar presentador',1,10],['Música original',.5,2],['Formatos extra',1.5,0],['5 ganchos distintos',3,10],['Animación 3D',5,25]].map(e=>[e[0],rnd(pr(e[1],e[2]))]);
+const Q=[
+ {k:'video',p:'¿Qué video querés?',o:STY.map((s,i)=>[s.n,'desde USD '+vc(s,15),i])},
+ {k:'duración',p:'¿Cuánto dura?',o:[['15 segundos','',15],['30 segundos','',30],['1 minuto','',60],['2 minutos','',120]]},
+ {k:'versiones',p:'¿Cuántas versiones del mismo video?',o:[['Una','',1],['Dos','otro gancho o final',2],['Tres','para probar cuál vende',3]]},
+ {k:'uso',p:'¿Dónde se va a ver?',o:[['Redes, sin pauta','',1],['Anuncio pago','+25%',1.25],['Campaña grande o TV','+50%',1.5]]},
+ {k:'plazo',p:'¿Para cuándo lo necesitás?',o:[['Sin apuro','10 días · −10%',.9],['Normal','5 días',1],['Urgente','48 horas · +30%',1.3]]},
+ {k:'cantidad',p:'¿Cuántos videos distintos?',o:[['1 video','',1],['3 videos','−10% cada uno',3],['5 videos','−20% cada uno',5],['10 videos','−25% cada uno',10]]},
+ {k:'extras',p:'¿Le sumamos algo? (podés elegir varios)',multi:true,o:EX.map((e,i)=>[e[0],'+ USD '+e[1],i])},
+ {k:'plan',p:'¿Cómo preferís trabajar?',o:[['Por video','pago suelto',0],['Mensual','−5% extra',.05],['3 meses','−15% extra',.15]]}];
+const A=Array(Q.length).fill(null);let cur=0,last=0,typing=null;
+const $=id=>document.getElementById(id),usd=n=>'USD '+Math.round(n).toLocaleString('es-AR');
+/* eq */
+const eq=$('eq');for(let i=0;i<64;i++)eq.appendChild(document.createElement('i'));const bars=[...eq.children];
+function bump(level){bars.forEach((b,i)=>{b.style.height=(10+Math.random()*level*80)+'%'});clearTimeout(bump.t);bump.t=setTimeout(()=>bars.forEach(b=>b.style.height=(8+Math.random()*22)+'%'),420)}
+setInterval(()=>bars.forEach(b=>{if(Math.random()<.3)b.style.height=(8+Math.random()*26)+'%'}),500);
+function calc(){if(A[0]==null)return{tot:0,L:[]};const s=STY[A[0]],d=Q[1].o[A[1]??0][2],ver=Q[2].o[A[2]??0][2],uso=Q[3].o[A[3]??0][2],pl=Q[4].o[A[4]??1][2],n=Q[5].o[A[5]??0][2],plan=Q[7].o[A[7]??0][2],ex=A[6]||[];
+ const base=vc(s,d),one=rnd(base*(1+(ver-1)*.4)),exT=ex.reduce((a,i)=>a+EX[i][1],0);const vol=Math.min(.25,(n-1)*.05),disc=Math.min(.4,vol+plan);
+ const pre=rnd(one*uso*pl+exT),unit=rnd(pre*(1-disc)),tot=unit*n;
+ const L=[[s.n+', '+Q[1].o[A[1]??0][0],base]];if(ver>1)L.push([`${ver-1} versión${ver>2?'es':''} extra`,one-base]);if(uso!=1)L.push([Q[3].o[A[3]][0],rnd(one*(uso-1))]);if(pl!=1)L.push(['Plazo '+Q[4].o[A[4]][0].toLowerCase(),rnd(one*uso*(pl-1))]);ex.forEach(i=>L.push([EX[i][0],EX[i][1]]));if(n>1)L.push([`× ${n} videos`,pre*(n-1)]);if(disc)L.push([`Descuento ${Math.round(disc*100)}%`,tot-pre*n]);
+ return{tot,unit,n,L,plan}}
+function toast(d){if(!d)return;[$('t1'),$('t2')].forEach(t=>{const e=document.createElement('div');e.className='toast';e.textContent=(d>0?'+ ':'− ')+usd(Math.abs(d));t.appendChild(e);setTimeout(()=>e.remove(),2000)});bump(Math.min(1,Math.abs(d)/400+.3))}
+function count(from,to){const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/650),e=1-(1-k)**3,v=from+(to-from)*e;$('tot').textContent=$('mtot').textContent=usd(rnd(v)||0);if(k<1)requestAnimationFrame(f)})(t0)}
+function update(){const r=calc();if(r.tot!==last){toast(r.tot-last);count(last,r.tot);last=r.tot}
+ $('per').textContent=!r.tot?'elegí qué video querés':(r.plan?'por mes':'total')+(r.n>1?` · ${usd(r.unit)} cada video`:'');
+ $('lines').innerHTML='';r.L.forEach(l=>{const d=document.createElement('div');const a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent=(l[1]<0?'− ':'')+usd(Math.abs(l[1]));d.append(a,b);$('lines').appendChild(d)});
+ const txt='Hola! Quiero cotizar un video:\n'+Q.map((q,i)=>A[i]==null||(q.multi&&!A[i].length)?'':`• ${q.k}: ${q.multi?A[i].map(j=>EX[j][0]).join(', '):q.o[A[i]][0]}`).filter(Boolean).join('\n')+`\nPrecio estimado: ${usd(r.tot)}`;
+ $('wa').href=$('wa2').href='https://wa.me/5491134492100?text='+encodeURIComponent(txt)}
+function hist(){const h=$('hist');h.textContent='';Q.forEach((q,i)=>{if(A[i]==null||i===cur)return;const d=document.createElement('div');d.className='ln';d.innerHTML='<b>&gt;</b> ';const k=document.createElement('span');
+ k.textContent=`${q.k}: `+(q.multi?(A[i].length?A[i].map(j=>EX[j][0]).join(', '):'nada'):q.o[A[i]][0]);d.appendChild(k);const e=document.createElement('em');e.textContent='cambiar';d.appendChild(e);d.onclick=()=>{cur=i;render()};h.appendChild(d)})}
+function next(){const n=A.findIndex(a=>a==null);cur=n<0?Q.length:n;render()}
+function render(){hist();const ask=$('ask');ask.textContent='';clearInterval(typing);
+ if(cur>=Q.length){const d=document.createElement('div');d.className='q';d.innerHTML='<p><b>&gt;</b> Listo. Tu precio estimado está al costado. Mandámelo por WhatsApp y te respondo en el día.<span class="cur"></span></p>';const a=document.createElement('a');a.className='go';a.style.display='inline-block';a.style.textDecoration='none';a.textContent='Enviar por WhatsApp';a.href=$('wa').href;a.target='_blank';a.rel='noopener';d.appendChild(a);ask.appendChild(d);return}
+ const q=Q[cur],d=document.createElement('div');d.className='q';const p=document.createElement('p');p.innerHTML='<b>&gt;</b> ';const sp=document.createElement('span');p.appendChild(sp);const c=document.createElement('span');c.className='cur';p.appendChild(c);d.appendChild(p);
+ const ops=document.createElement('div');ops.className='ops';ops.style.opacity=0;ops.style.transition='opacity .3s';
+ const sel=q.multi?new Set(A[cur]||[]):null;
+ q.o.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.className='op';b.innerHTML=`<kbd>[${j+1}]</kbd>`;const t=document.createElement('span');t.textContent=o[0];b.appendChild(t);if(o[1]){const s=document.createElement('small');s.textContent=o[1];b.appendChild(s)}
+  b.setAttribute('aria-pressed',q.multi?sel.has(j):A[cur]===j);b.onclick=()=>pick(j,b);ops.appendChild(b)});d.appendChild(ops);
+ if(q.multi){const g=document.createElement('button');g.type='button';g.className='go';g.textContent='Listo, seguir ↵';g.onclick=()=>{A[cur]=[...(A[cur]||[])];next()};d.appendChild(g);if(A[cur]==null)A[cur]=[]}
+ ask.appendChild(d);let i=0;typing=setInterval(()=>{sp.textContent=q.p.slice(0,++i);if(i>=q.p.length){clearInterval(typing);ops.style.opacity=1}},24)}
+function pick(j,b){const q=Q[cur];if(q.multi){const s=new Set(A[cur]||[]);s.has(j)?s.delete(j):s.add(j);A[cur]=[...s];b.setAttribute('aria-pressed',s.has(j));update();hist();return}A[cur]=j;update();next()}
+addEventListener('keydown',e=>{if(cur>=Q.length)return;const n=+e.key;if(n>=1&&n<=Q[cur].o.length){const b=$('ask').querySelectorAll('.op')[n-1];if(b)b.click()}else if(e.key==='Enter'&&Q[cur].multi){$('ask').querySelector('.go')?.click()}});
+render();update();
+}
+</script>
+<script>/* links internos en la misma pestaña */document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target]');if(a&&a.host===location.host)a.removeAttribute('target')},true)</script>
+</body></html>
