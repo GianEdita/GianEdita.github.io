@@ -25,6 +25,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 .card .m{position:relative;overflow:hidden;background:#071310;border-radius:22px;clip-path:inset(14% round 22px)}
 .card img,.card video{display:block;width:100%;height:100%;object-fit:cover}
 .card .v img,.card .v video{object-position:50% 32%}
+.card .fit{background:#000}.card .fit img,.card .fit video{object-fit:contain}
 .card video{position:absolute;inset:0}
 .card .m:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,20,12,.65));pointer-events:none}
 .card .tg{position:absolute;left:7%;bottom:7%;z-index:2;font:700 12px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--neon);background:rgba(0,0,0,.55);padding:7px 10px;border-radius:4px}
@@ -88,7 +89,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 const ALL=[
  ['c-fernet','Fernet','anuncio publicitario',0],
  ['historia','Prócer antes y después','cine histórico',0],['inf-sanmartin','San Martín','informe documental',0],['inf-9julio','9 de Julio','informe',0],
- ['informe-manual','Manual','informe',0],['mapas','Rutas','mapa animado',0],['informe-guerra','Guerra','mapa animado',0],
+ ['informe-manual','Manual','informe',0],['mapas','Rutas','mapa animado',2],['informe-guerra','Guerra','mapa animado',2],
  ['botella','Botella','anuncio publicitario',1],['ad-holograma','Holograma','anuncio publicitario',1],['ad-freidora','Freidora','anuncio publicitario',1]];
 const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
 const L=ALL;
@@ -156,7 +157,7 @@ const pos=[[-.16,-.04],[.17,.03],[-.12,.05],[.15,-.05],[-.18,.02],[.10,.05],[-.0
 const sF=FOCAL/(FOCAL+FOCUS);let SIDE=0;
 const cards=L.map((it,i)=>{const [f,name,cat,vert]=it;const el=document.createElement('div');el.className='card';
  const nm=name;
- el.innerHTML=`<div class="fr"><div class="gl"></div><div class="m${vert?' v':''}"><img src="v/${f}.jpg" alt="${name}"></div><div class="hud"><i></i><i></i><i></i><i></i></div></div><div class="lb"><b>${String(i+1).padStart(3,'0')}</b>${cat}<small>${nm}</small></div>`;
+ el.innerHTML=`<div class="fr"><div class="gl"></div><div class="m${vert==1?' v':vert==2?' fit':''}"><img src="v/${f}.jpg" alt="${name}"></div><div class="hud"><i></i><i></i><i></i><i></i></div></div><div class="lb"><b>${String(i+1).padStart(3,'0')}</b>${cat}<small>${nm}</small></div>`;
  field.appendChild(el);const p=pos[i%pos.length];
  return {el,fr:el.querySelector('.fr'),lb:el.querySelector('.lb'),m:el.querySelector('.m'),gl:el.querySelector('.gl'),hud:el.querySelector('.hud'),f,name,cat,i,w:0,h:0,x:p[0]*(mobile?.08:.62),y:p[1]*(mobile?.6:.5),z:Z0+i*SP,vid:null,on:false}});
 function size(){const W=innerWidth,H=innerHeight;SIDE=(mobile?Math.min(W*.86,H*.5):Math.min(W*.5,H*.74))/sF;
