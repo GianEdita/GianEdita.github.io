@@ -86,6 +86,7 @@ const ALL=[
  ['botella','Producto · Botella','anuncios',1],['ad-holograma','Anuncio · Holograma','anuncios',1],['ad-freidora','Anuncio · Freidora','anuncios',1]];
 const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
 const L=mobile?ALL.slice(0,9):ALL;
+const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
 const $=id=>document.getElementById(id);
 $('ct').textContent='/ '+String(L.length).padStart(3,'0');if(mobile)$('hint').textContent='deslizá para avanzar';
 const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ0123456789';
@@ -132,7 +133,7 @@ function size(){const W=innerWidth,H=innerHeight;SIDE=(mobile?Math.min(W*.86,H*.
 const END=Z0+(L.length-1)*SP+SP*.9;
 
 function stream(c,dz){const near=dz>-150&&dz<2600;
- if(near&&!c.vid){const v=document.createElement('video');v.src='v/'+c.f+'.mp4';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');c.vid=v;c.el.querySelector('.m').appendChild(v)}
+ if(near&&!c.vid){const v=document.createElement('video');v.src=VS(c.f);v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');c.vid=v;c.el.querySelector('.m').appendChild(v)}
  if(c.vid){if(near&&!c.on){c.on=true;c.vid.play().catch(()=>{})}else if(!near&&c.on){c.on=false;c.vid.pause()}}}
 
 let target=0,cur=0,mx=0,my=0,tmx=0,tmy=0,lastBest=-2;
@@ -147,7 +148,7 @@ $('go0').onclick=e=>{e.preventDefault();target=0};
 
 const view=$('view'),vv=$('vv');
 field.addEventListener('click',e=>{if(mov>12){mov=0;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
- vv.src='v/'+c.f+'.mp4';vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
+ vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
 const closeV=()=>{vv.pause();view.hidden=true};$('vx').onclick=closeV;view.addEventListener('click',e=>{if(e.target===view)closeV()});addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
 function frame(now){if(now-lastIn>220){let sn=SNAPS[0];for(const v of SNAPS)if(Math.abs(v-target)<Math.abs(sn-target))sn=v;target+=(sn-target)*.035}cur+=(target-cur)*.075;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;

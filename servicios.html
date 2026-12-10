@@ -73,6 +73,8 @@ a{color:inherit}
 </div></div></section>
 
 <script>
+/* alta calidad en PC */if(!matchMedia('(max-width:640px), (pointer:coarse)').matches)document.querySelectorAll('[data-v]').forEach(e=>{const m=e.dataset.v.match(/^v\/(inf-sanmartin|inf-9julio|mapas|botella)\.mp4$/);if(m)e.dataset.v='v/hq/'+m[1]+'.mp4'});
+
 {
 const LINKS={cot:'cotiza.html',con:'contacto.html'};
 document.querySelectorAll('.lc').forEach(a=>a.href=LINKS.cot);document.querySelectorAll('.lk').forEach(a=>a.href=LINKS.con);
@@ -88,6 +90,7 @@ function frame(){const r=st.getBoundingClientRect(),len=st.offsetHeight-innerHei
  document.querySelector('.hud').style.opacity=best===N?0:1;vids(best);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
+
 </script>
 <script>/* links internos en la misma pestaña */document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target]');if(a&&a.host===location.host)a.removeAttribute('target')},true)</script>
 </body></html>
