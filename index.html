@@ -31,7 +31,8 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 .card .hud i{position:absolute;width:34px;height:34px;border:2px solid var(--neon);opacity:var(--o,0);filter:drop-shadow(0 0 6px var(--neon))}
 .card .hud i:nth-child(1){left:-16px;top:-16px;border-right:0;border-bottom:0}.card .hud i:nth-child(2){right:-16px;top:-16px;border-left:0;border-bottom:0}
 .card .hud i:nth-child(3){left:-16px;bottom:-16px;border-right:0;border-top:0}.card .hud i:nth-child(4){right:-16px;bottom:-16px;border-left:0;border-top:0}
-.card .lb{transform-origin:0 0;margin-top:22px;text-shadow:0 2px 14px #000;white-space:nowrap;font:500 22px var(--fu);letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+.card .lb{transform-origin:0 0;margin-top:22px;text-shadow:0 2px 14px #000;white-space:nowrap;font:900 30px/1 var(--fu);letter-spacing:-.01em;color:var(--ink);text-transform:uppercase}
+.lb small{display:block;margin-top:10px;font:400 14px var(--fm);letter-spacing:.14em;color:rgba(230,242,238,.7);text-transform:none}
 .card .lb b{color:var(--neon);font:700 14px var(--fm);letter-spacing:.2em;margin-right:10px;vertical-align:middle}
 #big{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font:900 min(46vw,70vh)/1 var(--fu);color:rgba(0,255,156,.045);pointer-events:none;letter-spacing:-.04em;transition:opacity .4s}
 .ui{position:fixed;z-index:5;letter-spacing:.08em}
@@ -61,6 +62,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 .view .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:none;border:0;color:var(--ink);font:400 12px var(--fm);letter-spacing:.2em;cursor:pointer;padding:10px}
 .view .t{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:var(--neon);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
 @media(max-width:640px){.count,.cat{display:none}.menu{font-size:10px;gap:5px}.mark{display:none}}
+@media(max-width:640px){.lb{font-size:25px}}
 </style>
 
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -84,10 +86,10 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 <script>
 {
 const ALL=[
- ['historia','Cine · Prócer antes y después','cine histórico',0],['inf-sanmartin','Informe · San Martín','informes',0],['inf-9julio','Informe · 9 de Julio','informes',0],
- ['informe-manual','Informe · Manual','informes',0],['mapas','Mapas · Rutas','mapas animados',0],['informe-guerra','Mapas · Guerra','mapas animados',0],
- ['botella','Producto · Botella','anuncios',1],['ad-holograma','Anuncio · Holograma','anuncios',1],['ad-freidora','Anuncio · Freidora','anuncios',1],
- ['c-fernet','Concepto · Fernet','anuncio concepto',0]];
+ ['c-fernet','Fernet','anuncio publicitario',0],
+ ['historia','Prócer antes y después','cine histórico',0],['inf-sanmartin','San Martín','informe',0],['inf-9julio','9 de Julio','informe',0],
+ ['informe-manual','Manual','informe',0],['mapas','Rutas','mapa animado',0],['informe-guerra','Guerra','mapa animado',0],
+ ['botella','Botella','anuncio publicitario',1],['ad-holograma','Holograma','anuncio publicitario',1],['ad-freidora','Freidora','anuncio publicitario',1]];
 const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
 const L=ALL;
 const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella','c-fernet']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
@@ -153,8 +155,8 @@ const field=$('field'),SP=mobile?900:780,Z0=1300,FOCAL=mobile?700:1000,FOCUS=mob
 const pos=[[-.16,-.04],[.17,.03],[-.12,.05],[.15,-.05],[-.18,.02],[.10,.05],[-.08,-.05],[.18,0],[-.15,.04],[.12,-.04],[-.17,-.02],[.14,.05],[-.10,.02],[.16,-.03]];
 const sF=FOCAL/(FOCAL+FOCUS);let SIDE=0;
 const cards=L.map((it,i)=>{const [f,name,cat,vert]=it;const el=document.createElement('div');el.className='card';
- const nm=name.split(' · ').pop();
- el.innerHTML=`<div class="fr"><div class="gl"></div><div class="m${vert?' v':''}"><img src="v/${f}.jpg" alt="${name}"><div class="tg">${cat}</div></div><div class="hud"><i></i><i></i><i></i><i></i></div></div><div class="lb"><b>${String(i+1).padStart(3,'0')}</b>${nm}</div>`;
+ const nm=name;
+ el.innerHTML=`<div class="fr"><div class="gl"></div><div class="m${vert?' v':''}"><img src="v/${f}.jpg" alt="${name}"></div><div class="hud"><i></i><i></i><i></i><i></i></div></div><div class="lb"><b>${String(i+1).padStart(3,'0')}</b>${cat}<small>${nm}</small></div>`;
  field.appendChild(el);const p=pos[i%pos.length];
  return {el,fr:el.querySelector('.fr'),lb:el.querySelector('.lb'),m:el.querySelector('.m'),gl:el.querySelector('.gl'),hud:el.querySelector('.hud'),f,name,cat,i,w:0,h:0,x:p[0]*(mobile?.08:.62),y:p[1]*(mobile?.6:.5),z:Z0+i*SP,vid:null,on:false}});
 function size(){const W=innerWidth,H=innerHeight;SIDE=(mobile?Math.min(W*.86,H*.5):Math.min(W*.5,H*.74))/sF;
@@ -178,7 +180,7 @@ $('go0').onclick=e=>{e.preventDefault();target=0};
 
 const view=$('view'),vv=$('vv');
 field.addEventListener('click',e=>{if(mov>12){mov=0;return}if(cur<600){wave(e.clientX,e.clientY);tapped=true;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
- vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
+ vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.cat.toUpperCase()+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
 const closeV=()=>{vv.pause();view.hidden=true};$('vx').onclick=closeV;view.addEventListener('click',e=>{if(e.target===view)closeV()});addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
 function frame(now){if(!touching&&Math.abs(iv)>.6){push(iv);iv*=.935}else if(!touching)iv=0;if(!touching&&now-lastIn>260){const aim=target+dir*Math.min(220,innerHeight*.25);let sn=SNAPS[0];for(const v of SNAPS)if(Math.abs(v-aim)<Math.abs(sn-aim))sn=v;target+=(sn-target)*.04}cur+=(target-cur)*.075;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
