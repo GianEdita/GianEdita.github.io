@@ -64,6 +64,32 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 .view .t{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:var(--neon);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
 @media(max-width:640px){.count,.cat{display:none}.menu{font-size:10px;gap:5px}.mark{display:none}}
 @media(max-width:640px){.lb{font-size:25px}}
+
+.tb,.gh,.vgrab{display:none}
+@media(max-width:640px),(pointer:coarse){
+ .menu{display:none!important}
+ .tb{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:9;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(4,14,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(63,216,194,.25);border-radius:22px;padding:6px}
+ .tb a{display:grid;justify-items:center;gap:4px;padding:8px 0 7px;border-radius:16px;color:rgba(230,242,238,.72);text-decoration:none;font:700 9.5px var(--fm);letter-spacing:.12em;text-transform:uppercase}
+ .tb a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .tb a.on{color:var(--neon);background:rgba(0,255,156,.08)}
+ .tb a.wa{color:#00140c;background:var(--neon)}
+ .tb a:active{transform:scale(.94)}
+ .gh{display:grid;justify-items:center;gap:14px;position:fixed;z-index:7;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);pointer-events:none;transition:opacity .5s}
+ .gh.off{opacity:0}
+ .gh .fg{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,156,.55),rgba(0,255,156,.08) 60%,transparent 70%);border:2px solid var(--neon);box-shadow:0 0 24px rgba(0,255,156,.6);animation:sw 1.9s cubic-bezier(.4,0,.2,1) infinite}
+ .gh b{font:700 11px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px}
+ @keyframes sw{0%{transform:translateY(40px);opacity:0}15%{opacity:1}70%{transform:translateY(-70px);opacity:1}100%{transform:translateY(-90px);opacity:0}}
+ #view.view{z-index:12;padding:0;background:#000;display:block}
+ #view.view[hidden]{display:none}
+ #view.view video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;outline:0}
+ #view.view .t{z-index:2;top:calc(22px + env(safe-area-inset-top,0px));bottom:auto;left:18px;right:64px;height:24px;line-height:24px;text-align:left;font-size:11px;letter-spacing:.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #view.view .x{z-index:2;top:calc(22px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:40px;height:24px;padding:0;line-height:24px;font-size:18px;color:var(--ink)}
+ .vgrab{display:block;position:absolute;z-index:2;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);pointer-events:none}
+ .vgrab i{display:block;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.5)}
+ .tap{position:fixed;z-index:7;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:700 11px var(--fm);letter-spacing:.18em;text-transform:uppercase;color:#00140c;background:var(--neon);padding:10px 16px;border-radius:30px;box-shadow:0 0 24px rgba(0,255,156,.5);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+ .tap.on{opacity:1}
+}
+
 </style>
 
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -82,7 +108,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 <div class="end" id="end"><h1>Contame <em>tu idea</em></h1><p>Anuncios, informes y cine histórico, sin rodaje. En el día te paso un precio estimado.</p>
  <div class="row"><a class="btn" href="https://wa.me/5491134492100?text=Hola!%20Vi%20tu%20web%20y%20quiero%20hacer%20un%20video" target="_blank" rel="noopener">Escribime por WhatsApp</a><a class="btn o" href="cotiza.html" target="_blank" rel="noopener">Cotizá tu video</a></div></div>
 
-<div class="view" id="view" hidden><button class="x" type="button" id="vx">cerrar ✕</button><video id="vv" controls playsinline></video><div class="t" id="vt"></div></div>
+<nav class="tb"><a class="on" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Trabajos</a><a href="servicios.html"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Servicios</a><a href="cotiza.html"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg>Cotizá</a><a class="wa" href="https://wa.me/5491134492100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a></nav><div class="tap" id="tap">▶ ver video</div><div class="gh" id="gh"><div class="fg"></div><b>deslizá</b></div><div class="view" id="view" hidden><div class="vgrab"><i></i></div><button class="x" type="button" id="vx" aria-label="Cerrar">✕</button><video id="vv" controls playsinline></video><div class="t" id="vt"></div></div>
 
 <script>
 {
@@ -181,7 +207,7 @@ $('go0').onclick=e=>{e.preventDefault();target=0};
 
 const view=$('view'),vv=$('vv');
 field.addEventListener('click',e=>{if(mov>12){mov=0;return}if(cur<600){wave(e.clientX,e.clientY);tapped=true;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
- vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.cat.toUpperCase()+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
+ vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=c.cat.toUpperCase()+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
 const closeV=()=>{vv.pause();view.hidden=true};$('vx').onclick=closeV;view.addEventListener('click',e=>{if(e.target===view)closeV()});addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
 function frame(now){if(!touching&&Math.abs(iv)>.6){push(iv);iv*=.935}else if(!touching)iv=0;if(!touching&&now-lastIn>260){const aim=target+dir*Math.min(220,innerHeight*.25);let sn=SNAPS[0];for(const v of SNAPS)if(Math.abs(v-aim)<Math.abs(sn-aim))sn=v;target+=(sn-target)*.04}cur+=(target-cur)*.075;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
@@ -206,5 +232,8 @@ function frame(now){if(!touching&&Math.abs(iv)>.6){push(iv);iv*=.935}else if(!to
 Promise.all([document.fonts.load('900 100px Unbounded'),document.fonts.load('700 16px "JetBrains Mono"')]).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{buildLogo();addEventListener('resize',buildLogo);requestAnimationFrame(frame)});
 }
 </script>
+<script>{const g=document.getElementById('gh');const tp=document.getElementById('tap');const off=()=>{g.classList.add('off');setTimeout(()=>tp.classList.add('on'),1600)};addEventListener('touchstart',off,{once:true,passive:true});addEventListener('wheel',off,{once:true,passive:true});
+const v=document.getElementById('view');let y0=null;v.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});v.addEventListener('touchmove',e=>{if(y0==null)return;const d=Math.max(0,e.touches[0].clientY-y0);v.style.transform=`translateY(${d}px)`;v.style.opacity=1-d/600},{passive:true});
+v.addEventListener('touchend',e=>{const d=parseFloat((v.style.transform.match(/[\d.]+/)||[0])[0]);v.style.transform='';v.style.opacity='';if(d>120)document.getElementById('vx').click();y0=null});}</script>
 <script>/* links internos en la misma pestaña */document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target]');if(a&&a.host===location.host)a.removeAttribute('target')},true)</script>
 </body></html>
