@@ -50,6 +50,17 @@ a{color:inherit}
  .tx{grid-template-columns:1fr;row-gap:10px}.tx h2,.tx .pr,.tx p,.tx .btn{grid-column:1;grid-row:auto;text-align:left;justify-self:start}.tx p{white-space:normal}
  .phones div{height:auto;width:25vw}.phones div:nth-child(2){height:auto;width:30vw}.phones{padding-bottom:22svh;gap:3vw}
  .tx h2{font-size:7vw}.end h2{font-size:clamp(24px,7.4vw,84px)}}
+.frame{position:absolute;z-index:1;left:50%;top:calc(15svh + env(safe-area-inset-top,0px));height:min(56svh,1080px,calc((100vw - 2*var(--gx))*9/16));aspect-ratio:16/9;transform:translateX(-50%);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.6)}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.duo{position:absolute;z-index:1;left:var(--gx);right:var(--gx);top:calc(14svh + env(safe-area-inset-top,0px));height:58svh}
+.duo .pair{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,48px);opacity:0;transition:opacity 1s ease}
+.duo .pair.on{opacity:1}
+.duo figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0}
+.duo img{display:block;max-height:calc(100% - 34px);max-width:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.6)}
+.duo figcaption{font:700 11px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.duo figure.new figcaption{color:var(--neon)}
+.duo .ar{flex:none;font:900 clamp(22px,2.4vw,36px) var(--fu);color:var(--neon);text-shadow:0 0 18px rgba(0,255,156,.5)}
+@media(max-width:760px){.duo{top:calc(13svh + env(safe-area-inset-top,0px));height:44svh}.duo figcaption{font-size:9px;letter-spacing:.14em;white-space:normal;text-align:center}.frame{top:calc(18svh + env(safe-area-inset-top,0px))}}
 </style>
 
 <header class="top"><a class="mk" href="./" target="_blank" rel="noopener">GIANEDITA</a>
@@ -64,9 +75,12 @@ a{color:inherit}
   <div class="tx"><h2>Anuncios</h2><div class="pr"><small>desde</small>USD 70</div><p>Videos cortos que frenan el scroll y venden.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
  <article class="pn" data-cat="informes"><img class="bg" src="v/inf-sanmartin.jpg" alt="Informe San Martín" data-v="v/inf-sanmartin.mp4">
   <div class="tx"><h2>Informes</h2><div class="pr"><small>desde</small>USD 130</div><p>Temas y noticias contados con imágenes de película.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="mapas animados"><img class="bg" src="v/mapas.jpg" alt="Mapa animado" data-v="v/mapas.mp4">
+ <article class="pn" data-cat="mapas animados"><img class="bg blur" src="v/mapas.jpg" alt="">
+  <div class="frame"><img src="v/mapas.jpg" alt="Mapa animado" data-v="v/mapas.mp4"></div>
   <div class="tx"><h2>Mapas animados</h2><div class="pr"><small>desde</small>USD 150</div><p>Rutas, batallas y datos que se dibujan solos.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="cine histórico"><img class="bg" src="v/historia.jpg" alt="Prócer antes y después" data-v="v/historia.mp4">
+ <article class="pn" data-cat="cine histórico"><img class="bg blur" src="v/img/recreado.jpg" alt="">
+  <div class="duo" id="duo"><div class="pair on"><figure><img src="v/img/archivo.jpg" width="720" height="960" style="max-height:min(calc(100% - 34px),960px)" alt="Foto de archivo del prócer"><figcaption>Foto de archivo</figcaption></figure><span class="ar">→</span><figure class="new"><img src="v/img/personaje.jpg" width="1376" height="768" style="max-height:min(calc(100% - 34px),768px)" alt="Personaje recreado"><figcaption>Personaje recreado</figcaption></figure></div>
+  <div class="pair"><figure><img src="v/img/retrato.jpg" width="443" height="580" style="max-height:min(calc(100% - 34px),580px)" alt="Retrato original"><figcaption>Retrato original</figcaption></figure><span class="ar">→</span><figure class="new"><img src="v/img/recreado.jpg" width="1024" height="1024" style="max-height:min(calc(100% - 34px),1024px)" alt="Retrato recreado"><figcaption>Retrato recreado</figcaption></figure></div></div>
   <div class="tx"><h2>Cine histórico</h2><div class="pr"><small>desde</small>USD 200</div><p>Próceres y escenas de época que vuelven a la vida.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
  <article class="pn end" data-cat="contacto"><div class="mosaic"><img src="v/ad-holograma.jpg" alt=""><img src="v/inf-sanmartin.jpg" alt=""><img src="v/mapas.jpg" alt=""><img src="v/historia.jpg" alt=""><img src="v/botella.jpg" alt=""><img src="v/ad-freidora.jpg" alt=""></div>
   <div class="c"><span class="lab">¿no sabés cuál te sirve?</span><h2>Te armo un<br><em>precio</em> en el día</h2><p>Contame qué querés lograr y te digo qué formato conviene.</p><div class="row"><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizá tu video</a><a class="btn o lk" href="#" target="_blank" rel="noopener">Escribime</a></div></div></article>
@@ -76,6 +90,7 @@ a{color:inherit}
 /* alta calidad en PC */if(!matchMedia('(max-width:640px), (pointer:coarse)').matches)document.querySelectorAll('[data-v]').forEach(e=>{const m=e.dataset.v.match(/^v\/(inf-sanmartin|inf-9julio|mapas|botella)\.mp4$/);if(m)e.dataset.v='v/hq/'+m[1]+'.mp4'});
 
 {
+{const ps=document.querySelectorAll('#duo .pair');let k=0;setInterval(()=>{ps[k].classList.remove('on');k=(k+1)%ps.length;ps[k].classList.add('on')},4500)}
 const LINKS={cot:'cotiza.html',con:'contacto.html'};
 document.querySelectorAll('.lc').forEach(a=>a.href=LINKS.cot);document.querySelectorAll('.lk').forEach(a=>a.href=LINKS.con);
 const st=document.getElementById('st'),tr=document.getElementById('tr'),pns=[...tr.children],bar=document.getElementById('bar'),now=document.getElementById('now'),cat=document.getElementById('cat'),hint=document.getElementById('hint');

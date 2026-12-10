@@ -86,10 +86,11 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 const ALL=[
  ['historia','Cine · Prócer antes y después','cine histórico',0],['inf-sanmartin','Informe · San Martín','informes',0],['inf-9julio','Informe · 9 de Julio','informes',0],
  ['informe-manual','Informe · Manual','informes',0],['mapas','Mapas · Rutas','mapas animados',0],['informe-guerra','Mapas · Guerra','mapas animados',0],
- ['botella','Producto · Botella','anuncios',1],['ad-holograma','Anuncio · Holograma','anuncios',1],['ad-freidora','Anuncio · Freidora','anuncios',1]];
+ ['botella','Producto · Botella','anuncios',1],['ad-holograma','Anuncio · Holograma','anuncios',1],['ad-freidora','Anuncio · Freidora','anuncios',1],
+ ['c-nike','Concepto · Nike','anuncio concepto',0],['c-fernet','Concepto · Fernet','anuncio concepto',0]];
 const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
-const L=mobile?ALL.slice(0,9):ALL;
-const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
+const L=ALL;
+const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella','c-nike','c-fernet']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
 const $=id=>document.getElementById(id);
 $('ct').textContent='/ '+String(L.length).padStart(3,'0');if(mobile)$('hint').textContent='deslizá para avanzar';
 const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ0123456789';
