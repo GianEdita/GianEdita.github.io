@@ -40,8 +40,10 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 .mark{left:max(18px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));font:900 13px var(--fu);letter-spacing:.06em;color:var(--neon);opacity:0;transition:opacity .6s}
 .count{right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);text-align:right;color:var(--mut);line-height:1.7}
 .count b{color:var(--ink)}
-.hint{left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:var(--mut);text-transform:uppercase;font-size:10px;letter-spacing:.26em;white-space:nowrap;transition:opacity .6s}
-.hint:before{content:"";display:block;width:1px;height:26px;margin:0 auto 10px;background:linear-gradient(var(--neon),transparent);animation:d 1.8s ease-in-out infinite}
+.hint{left:50%;top:calc(50% + min(1100px,92vw)*.115);transform:translate(-50%,8px);color:var(--ink);text-transform:uppercase;font-size:11px;letter-spacing:.3em;white-space:nowrap;opacity:0;transition:opacity .5s,transform .5s;text-shadow:0 0 14px rgba(0,255,156,.5);pointer-events:none;padding:10px 22px;background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,.6) 60%,transparent)}
+.hint.on{opacity:1;transform:translate(-50%,0)}
+.hint:after{content:"";display:block;width:1px;height:30px;margin:12px auto 0;background:linear-gradient(var(--neon),transparent);animation:d 1.8s ease-in-out infinite}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 @keyframes d{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cat{right:max(18px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));color:var(--mut);text-transform:uppercase;font-size:10px;letter-spacing:.2em}
 .bar{left:0;bottom:0;height:2px;background:var(--neon);box-shadow:0 0 10px var(--neon);width:0}
@@ -65,6 +67,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 <div id="big" aria-hidden="true"></div>
 <div id="field" aria-label="Trabajos de Gianedita"></div>
 <canvas id="logo" aria-label="Gianedita"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav class="ui menu"><a href="#" id="go0">trabajos</a><i>/</i><a href="servicios.html" target="_blank" rel="noopener">servicios</a><i>/</i><a href="cotiza.html" target="_blank" rel="noopener">cotizá</a><i>/</i><a href="contacto.html" target="_blank" rel="noopener">contacto</a></nav>
 <div class="ui mark" id="mark">GIANEDITA</div>
@@ -108,12 +111,37 @@ function buildLogo(){const dpr=Math.min(2,devicePixelRatio),W=Math.round(lc.clie
  const tint=document.createElement('canvas');tint.width=W;tint.height=H;const tx=tint.getContext('2d');tx.drawImage(k,0,0);tx.globalCompositeOperation='source-in';const g=tx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#00FF9C');g.addColorStop(.5,'#14F1D9');g.addColorStop(1,'#39FF88');tx.fillStyle=g;tx.fillRect(0,0,W,H);
  const off=document.createElement('canvas');off.width=W;off.height=H;const tb=document.createElement('canvas');tb.width=W;tb.height=H;
  LG={x:lc.getContext('2d'),off,ox:off.getContext('2d'),tb,tbx:tb.getContext('2d'),tint,mask:k,W,H,fs:f,cols:cl,rows:rw,inside,drops:Array(cl).fill(0).map(()=>Math.random()*rw),grid:Array(cl*rw).fill(0).map(()=>CH[Math.random()*CH.length|0]),col:Array(cl*rw).fill(0).map(()=>PAL[Math.random()*PAL.length|0]),t0:performance.now()}}
+/* hover + click waves (Señor 10/12) */
+const fx=$('fx'),fxx=fx.getContext('2d');let FXD=1,pmx=-1e4,pmy=-1e4,tapped=false,lastMove=0;const waves=[];
+function fxs(){FXD=Math.min(2,devicePixelRatio);fx.width=innerWidth*FXD;fx.height=innerHeight*FXD}fxs();addEventListener('resize',fxs);
+addEventListener('pointermove',e=>{pmx=e.clientX;pmy=e.clientY;lastMove=performance.now()});
+addEventListener('pointerleave',()=>{pmx=pmy=-1e4});
+/* screen -> logo canvas px */
+function HOV(px,py,fs){if(!LG)return 0;const b=lc.getBoundingClientRect();if(!b.width)return 0;const sx=b.left+px/LG.W*b.width,sy=b.top+py/LG.H*b.height,now=performance.now();
+ let h=0;const dm=Math.hypot(sx-pmx,sy-pmy),R=Math.max(70,b.width*.09);if(dm<R)h=Math.pow(1-dm/R,1.4);
+ for(const w of waves){const r=(now-w.t)*w.v,dd=Math.abs(Math.hypot(sx-w.x,sy-w.y)-r),life=1-(now-w.t)/w.life;if(life>0&&dd<26)h=Math.max(h,(1-dd/26)*life)}
+ return Math.min(1,h)}
+function wave(x,y){const now=performance.now();for(let k=0;k<3;k++)waves.push({x,y,t:now+k*170,v:.62,life:1500})}
+function drawFx(now,vis){const W=fx.width,H=fx.height;fxx.clearRect(0,0,W,H);if(vis<=0.01){waves.length=0;return}
+ fxx.save();fxx.scale(FXD,FXD);fxx.textAlign='center';fxx.textBaseline='middle';
+ /* hover: a small matrix halo that follows the mouse */
+ if(pmx>-1e3&&now-lastMove<2500){const g=16,R=110,fade=Math.min(1,(2500-(now-lastMove))/800)*vis;fxx.font=`700 13px "JetBrains Mono",monospace`;
+  const gx=Math.floor(pmx/g)*g,gy=Math.floor(pmy/g)*g;
+  for(let y=gy-R;y<=gy+R;y+=g)for(let x=gx-R;x<=gx+R;x+=g){const d=Math.hypot(x-pmx,y-pmy);if(d>R)continue;const a=Math.pow(1-d/R,1.6)*fade;if(a<.04)continue;
+   fxx.globalAlpha=a*.75;fxx.fillStyle=d<R*.25?'#F2FFF9':PAL[(x*7+y*13)%PAL.length];fxx.fillText(CH[(Math.floor(now/90)+x*3+y*5)%CH.length],x,y)}}
+ /* click: rings of matrix characters */
+ for(let i=waves.length-1;i>=0;i--){const w=waves[i],age=now-w.t;if(age<0)continue;const life=1-age/w.life;if(life<=0){waves.splice(i,1);continue}
+  const r=age*w.v,n=Math.max(8,Math.floor(2*Math.PI*r/15));fxx.font=`700 ${Math.round(12+6*life)}px "JetBrains Mono",monospace`;
+  for(let j=0;j<n;j++){const an=j/n*Math.PI*2,x=w.x+Math.cos(an)*r,y=w.y+Math.sin(an)*r;fxx.globalAlpha=life*vis*(.55+.45*((j*37+Math.floor(age/60))%3===0));
+   fxx.fillStyle=j%5===0?'#F2FFF9':PAL[j%PAL.length];fxx.fillText(CH[(j*11+Math.floor(age/70))%CH.length],x,y)}}
+ fxx.restore()}
 function drawLogo(now){const r=LG;if(!r)return;const{x,ox,off,W,H,fs,cols,rows,inside,drops,grid,col}=r;const ph=((now-r.t0)%4200)/4200,sweep=-.35+ph*1.9;
  ox.clearRect(0,0,W,H);ox.globalAlpha=.16;ox.drawImage(r.tint,0,0);ox.globalAlpha=1;ox.font=`700 ${fs}px "JetBrains Mono",monospace`;ox.textBaseline='top';
  for(let c=0;c<cols;c++){drops[c]+=.55+((c*7)%5)*.1;if(drops[c]>rows+10)drops[c]=-Math.random()*12;
   for(let y=0;y<rows;y++){const id=y*cols+c;if(!inside[id])continue;if(Math.random()<.05){grid[id]=CH[Math.random()*CH.length|0];col[id]=PAL[Math.random()*PAL.length|0]}
    const d=drops[c]-y;let a=.55;if(d>=0&&d<1)a=1;else if(d>0&&d<10)a=1-d*.05;const px=c*fs,py=y*fs,s=Math.max(0,1-Math.abs(px/W+py/H*.35-sweep)/.09);
-   ox.fillStyle=(d>=0&&d<1)||s>.55?'#F2FFF9':col[id];ox.globalAlpha=Math.min(1,a+s*.6);ox.fillText(grid[id],px,py)}}
+   const hv=HOV(px+fs/2,py+fs/2,fs);if(hv>.3&&Math.random()<.25*hv)grid[id]=CH[Math.random()*CH.length|0];
+   ox.fillStyle=(d>=0&&d<1)||s>.55||hv>.45?'#F2FFF9':col[id];ox.globalAlpha=Math.min(1,a+s*.6+hv);ox.fillText(grid[id],px,py-hv*fs*.35)}}
  ox.globalAlpha=1;const bx=sweep*W,gr=ox.createLinearGradient(bx-W*.12,0,bx+W*.12,H*.35);gr.addColorStop(0,'rgba(0,255,156,0)');gr.addColorStop(.5,'rgba(190,255,230,.55)');gr.addColorStop(1,'rgba(0,255,156,0)');
  const{tbx,tb}=r;tbx.globalCompositeOperation='source-over';tbx.clearRect(0,0,W,H);tbx.drawImage(r.mask,0,0);tbx.globalCompositeOperation='source-in';tbx.fillStyle=gr;tbx.fillRect(0,0,W,H);
  x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(off,0,0);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.85;x.drawImage(tb,0,0);
@@ -147,7 +175,7 @@ addEventListener('touchmove',e=>{const y=e.touches[0].clientY;push((ty-y)*5.5);m
 $('go0').onclick=e=>{e.preventDefault();target=0};
 
 const view=$('view'),vv=$('vv');
-field.addEventListener('click',e=>{if(mov>12){mov=0;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
+field.addEventListener('click',e=>{if(mov>12){mov=0;return}if(cur<600){wave(e.clientX,e.clientY);tapped=true;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
  vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=String(c.i+1).padStart(3,'0')+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
 const closeV=()=>{vv.pause();view.hidden=true};$('vx').onclick=closeV;view.addEventListener('click',e=>{if(e.target===view)closeV()});addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
@@ -168,8 +196,8 @@ function frame(now){if(now-lastIn>220){let sn=SNAPS[0];for(const v of SNAPS)if(M
  if(best>=0&&cur>500){$('cn').textContent=String(best+1).padStart(3,'0');$('cat').textContent=cards[best].cat}else{$('cn').textContent='000';$('cat').textContent='producción audiovisual'}
  const bb=best>=0&&cur>500?best:-1;if(bb!==lastBest){lastBest=bb;$('big').textContent=bb<0?'':String(bb+1).padStart(2,'0')}
  const vel=Math.abs(target-cur);rc.style.opacity=(.07+Math.min(.28,vel/2500)).toFixed(3);
- $('bar').style.width=(cur/END*100)+'%';$('end').classList.toggle('show',cur>END-SP*.5);$('hint').style.opacity=cur>200?0:'';
- drawLogo(now);requestAnimationFrame(frame)}
+ $('bar').style.width=(cur/END*100)+'%';$('end').classList.toggle('show',cur>END-SP*.5);$('hint').classList.toggle('on',tapped&&cur<200);
+ drawLogo(now);drawFx(now,Math.max(0,1-cur/600));requestAnimationFrame(frame)}
 Promise.all([document.fonts.load('900 100px Unbounded'),document.fonts.load('700 16px "JetBrains Mono"')]).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{buildLogo();addEventListener('resize',buildLogo);requestAnimationFrame(frame)});
 }
 </script>
