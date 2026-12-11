@@ -36,7 +36,7 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 .qh{margin-bottom:16px}.qh h2{margin:6px 0 4px;font:500 clamp(20px,2.4vw,28px)/1.15 var(--fu);letter-spacing:-.01em;text-wrap:balance}
 .qh p{margin:0;color:var(--mut);font-size:13px}
 .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.ops.pics{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ops.pics{grid-template-columns:repeat(5,minmax(0,1fr))}
 .op{position:relative;font:inherit;color:var(--ink);text-align:left;background:#0a1a16;border:1px solid var(--line);border-radius:14px;padding:16px 44px 16px 16px;cursor:pointer;display:grid;gap:4px;align-content:start;min-height:74px;transition:border-color .2s,background .2s,transform .2s}
 .op:hover{border-color:var(--neon);transform:translateY(-2px)}
 .op b{font:500 15px/1.25 var(--fu);letter-spacing:-.01em}.op small{color:var(--mut);font-size:12px}
@@ -59,8 +59,8 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 .fin{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.fin .big{font:900 clamp(30px,4vw,44px)/1 var(--fu);color:var(--neon)}
 .side{position:sticky;top:92px;display:grid;gap:14px}
 .price{background:rgba(6,16,13,.9);border:1px solid rgba(0,255,156,.4);border-radius:18px;padding:22px;position:relative;box-shadow:0 0 40px rgba(0,255,156,.08)}
-.price .big{font:900 clamp(34px,4vw,50px)/1 var(--fu);color:var(--neon);text-shadow:0 0 26px rgba(0,255,156,.4);margin:10px 0 4px;font-variant-numeric:tabular-nums}
-.price .per{color:var(--mut);font-size:11px}
+.price .big{font:900 clamp(34px,4vw,50px)/1 var(--fu);color:var(--neon);text-shadow:0 0 26px rgba(0,255,156,.4);margin:10px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}#tot.lg{font-size:clamp(28px,3vw,38px)}
+.price .per{color:var(--mut);font-size:11px}.hrs{color:var(--neon);font-size:11px;letter-spacing:.08em;margin-top:4px}.hrs:empty{display:none}
 .lines{margin-top:16px;display:grid;gap:6px;font-size:12px}.lines div{display:flex;justify-content:space-between;gap:10px;color:var(--mut)}.lines div span:last-child{color:var(--ink);white-space:nowrap}
 .wa{display:block;text-align:center;font:700 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;padding:15px 18px;border-radius:40px;background:var(--neon);color:#00140c;text-decoration:none}
 .note{color:var(--mut);font-size:11px;text-align:center}
@@ -71,7 +71,7 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 @media(max-width:900px){main{grid-template-columns:1fr}.side{position:static}.price .lines{display:none}
  .mb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(2,6,5,.95);border-top:1px solid rgba(0,255,156,.4)}
  .mb b{font:900 24px var(--fu);color:var(--neon)}.mb .toasts{right:16px;top:-6px}.side .price,.side .wa{display:none}}
-@media(max-width:600px){.top{background:rgba(2,6,5,.96)}.steps{gap:4px}.st span{display:none}.ops,.ops.pics{grid-template-columns:1fr 1fr}.op{padding:12px 36px 12px 12px;min-height:64px}.op b{font-size:13px}.op .ck{right:10px;top:12px}.op .im{margin:-12px -36px 8px -12px}.op.pic .ck{bottom:12px}.sum button span:first-child{min-width:74px}.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}}
+@media(max-width:600px){.top{background:rgba(2,6,5,.96)}.steps{gap:4px}.st span{display:none}.ops,.ops.pics{grid-template-columns:1fr 1fr}.ops.pics .op:last-child:nth-child(odd){grid-column:1/-1}.op{padding:12px 36px 12px 12px;min-height:64px}.op b{font-size:13px}.op .ck{right:10px;top:12px}.op .im{margin:-12px -36px 8px -12px}.op.pic .ck{bottom:12px}.sum button span:first-child{min-width:74px}.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}}
 </style>
 
 <div class="eq" id="eq" aria-hidden="true"></div>
@@ -81,22 +81,22 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 <main>
 <section><span class="lab">cotizá</span><h1>Armá tu video, <em>mirá el precio</em></h1><p class="sub">Son 8 pasos cortos. Elegí una opción en cada uno y el precio se arma solo. Podés volver a cualquier paso tocándolo arriba.</p>
 <div class="con"><div class="steps" id="steps"></div><div id="ask" aria-live="polite"></div></div></section>
-<aside class="side"><div class="price"><div class="toasts" id="t1"></div><span class="lab">precio estimado</span><div class="big" id="tot">USD 0</div><div class="per" id="per">elegí qué video querés</div><div class="lines" id="lines"></div></div>
+<aside class="side"><div class="price"><div class="toasts" id="t1"></div><span class="lab">precio estimado</span><div class="big" id="tot">USD 0</div><div class="per" id="per">elegí qué video querés</div><div class="hrs" id="hrs"></div><div class="lines" id="lines"></div></div>
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="note">Precio orientativo en dólares. Te lo confirmo en el día.</p></aside>
 </main>
-<div class="mb"><div class="toasts" id="t2"></div><div><span class="lab">precio estimado</span><br><b id="mtot">USD 0</b></div><a class="wa" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mb"><div class="toasts" id="t2"></div><div><span class="lab" id="mlab">precio estimado</span><br><b id="mtot">USD 0</b></div><a class="wa" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script>
 {
 const LINKS={ser:'servicios.html',con:'contacto.html'};document.getElementById('ls').href=LINKS.ser;document.getElementById('lk').href=LINKS.con;
-const RATE=15,MARG=.25,FEE=.1,TOOLS=5,MP={kling:.12,seed:.38};
+const RATE=10,MARG=.25,FEE=.1,TOOLS=5,MP={kling:.12,seed:.38};
 const rnd=n=>n<100?Math.round(n/5)*5:Math.round(n/10)*10,pr=(h,ai)=>(h*RATE+ai)*(1+MARG)/(1-FEE);
-const STY=[{n:'Anuncio para redes',hF:2,h30:2,ai:.3,m:'kling'},{n:'Informe o explicativo',hF:3,h30:5,ai:.5,m:'kling'},{n:'Mapas animados',hF:4,h30:6,ai:.1,m:'kling'},{n:'Cine histórico',hF:4,h30:8,ai:1,m:'seed'}];
-const vc=(s,d)=>{const h=s.hF+s.h30*d/30,ai=d*s.ai*MP[s.m]*3+TOOLS;return rnd(pr(h,ai))};
-const EX=[['Subtítulos animados',1,0],['Versión en inglés',1.5,3],['Locución con voz IA',.5,2],['Avatar presentador',1,10],['Música original',.5,2],['Formatos extra',1.5,0],['5 ganchos distintos',3,10],['Animación 3D',5,25]].map(e=>[e[0],rnd(pr(e[1],e[2]))]);
+const STY=[{n:'Anuncio para redes',hF:2,h30:2,ai:.3,m:'kling'},{n:'Informe o explicativo',hF:3,h30:5,ai:.5,m:'kling'},{n:'Mapas animados',hF:4,h30:6,ai:.1,m:'kling'},{n:'Cine histórico',hF:4,h30:8,ai:1,m:'seed'},{n:'Cortometraje',hF:6,h30:10,ai:.8,m:'seed'}];
+const hv=(s,d)=>s.hF+s.h30*d/30;const vc=(s,d)=>{const h=s.hF+s.h30*d/30,ai=d*s.ai*MP[s.m]*3+TOOLS;return rnd(pr(h,ai))};
+const EX=[['Subtítulos animados',1,0],['Versión en inglés',1.5,3],['Locución con voz IA',.5,2],['Avatar presentador',1,10],['Música original',.5,2],['Formatos extra',1.5,0],['5 ganchos distintos',3,10],['Animación 3D',5,25]].map(e=>[e[0],rnd(pr(e[1],e[2])),e[1]]);
 const Q=[
- {k:'video',t:'Video',p:'¿Qué video querés?',h:'Tocá el que más se parezca a lo que buscás.',pics:['v/ad-freidora.jpg','v/inf-sanmartin.jpg','v/mapas.jpg','v/img/recreado.jpg'],o:STY.map((s,i)=>[s.n,'desde USD '+vc(s,15),i])},
- {k:'duración',t:'Duración',h:'La mayoría de los anuncios dura 15 o 30 segundos.',p:'¿Cuánto dura?',o:[['15 segundos','',15],['30 segundos','',30],['1 minuto','',60],['2 minutos','',120]]},
+ {k:'video',t:'Video',p:'¿Qué video querés?',h:'Tocá el que más se parezca a lo que buscás.',pics:['v/ad-freidora.jpg','v/inf-sanmartin.jpg','v/mapas.jpg','v/img/recreado.jpg','v/informe-manual.jpg'],o:STY.map((s,i)=>[s.n,'desde USD '+vc(s,15),i])},
+ {k:'duración',t:'Duración',h:'La mayoría de los anuncios dura 15 o 30 segundos.',p:'¿Cuánto dura?',o:[['15 segundos','',15],['30 segundos','',30],['1 minuto','',60],['2 minutos','',120],['5 minutos','para cortometrajes',300]]},
  {k:'versiones',t:'Versiones',h:'Sirven para probar cuál funciona mejor.',p:'¿Cuántas versiones del mismo video?',o:[['Una','',1],['Dos','otro gancho o final',2],['Tres','para probar cuál vende',3]]},
  {k:'uso',t:'Uso',h:'Si lo vas a pautar, el uso cuesta un poco más.',p:'¿Dónde se va a ver?',o:[['Redes, sin pauta','',1],['Anuncio pago','+25%',1.25],['Campaña grande o TV','+50%',1.5]]},
  {k:'plazo',t:'Plazo',h:'Cuanto más tiempo me das, mejor precio.',p:'¿Para cuándo lo necesitás?',o:[['Sin apuro','10 días · −10%',.9],['Normal','5 días',1],['Urgente','48 horas · +30%',1.3]]},
@@ -109,17 +109,17 @@ const $=id=>document.getElementById(id),usd=n=>'USD '+Math.round(n).toLocaleStri
 const eq=$('eq');for(let i=0;i<64;i++)eq.appendChild(document.createElement('i'));const bars=[...eq.children];
 function bump(level){bars.forEach((b,i)=>{b.style.height=(10+Math.random()*level*80)+'%'});clearTimeout(bump.t);bump.t=setTimeout(()=>bars.forEach(b=>b.style.height=(8+Math.random()*22)+'%'),420)}
 setInterval(()=>bars.forEach(b=>{if(Math.random()<.3)b.style.height=(8+Math.random()*26)+'%'}),500);
-function calc(){if(A[0]==null)return{tot:0,L:[]};const s=STY[A[0]],d=Q[1].o[A[1]??0][2],ver=Q[2].o[A[2]??0][2],uso=Q[3].o[A[3]??0][2],pl=Q[4].o[A[4]??1][2],n=Q[5].o[A[5]??0][2],plan=Q[7].o[A[7]??0][2],ex=A[6]||[];
+function calc(){if(A[0]==null)return{tot:0,L:[],hrs:0};const s=STY[A[0]],d=Q[1].o[A[1]??0][2],ver=Q[2].o[A[2]??0][2],uso=Q[3].o[A[3]??0][2],pl=Q[4].o[A[4]??1][2],n=Q[5].o[A[5]??0][2],plan=Q[7].o[A[7]??0][2],ex=A[6]||[];
  const base=vc(s,d),one=rnd(base*(1+(ver-1)*.4)),exT=ex.reduce((a,i)=>a+EX[i][1],0);const vol=Math.min(.25,(n-1)*.05),disc=Math.min(.4,vol+plan);
- const pre=rnd(one*uso*pl+exT),unit=rnd(pre*(1-disc)),tot=unit*n;
+ const pre=rnd(one*uso*pl+exT),unit=rnd(pre*(1-disc)),tot=unit*n;const hrs=Math.round((hv(s,d)*(1+(ver-1)*.4)+ex.reduce((a,i)=>a+EX[i][2],0))*n);
  const L=[[s.n+', '+Q[1].o[A[1]??0][0],base]];if(ver>1)L.push([`${ver-1} versión${ver>2?'es':''} extra`,one-base]);if(uso!=1)L.push([Q[3].o[A[3]][0],rnd(one*(uso-1))]);if(pl!=1)L.push(['Plazo '+Q[4].o[A[4]][0].toLowerCase(),rnd(one*uso*(pl-1))]);ex.forEach(i=>L.push([EX[i][0],EX[i][1]]));if(n>1)L.push([`× ${n} videos`,pre*(n-1)]);if(disc)L.push([`Descuento ${Math.round(disc*100)}%`,tot-pre*n]);
- return{tot,unit,n,L,plan}}
+ return{tot,unit,n,L,plan,hrs}}
 function toast(d){if(!d)return;[$('t1'),$('t2')].forEach(t=>{const e=document.createElement('div');e.className='toast';e.textContent=(d>0?'+ ':'− ')+usd(Math.abs(d));t.appendChild(e);setTimeout(()=>e.remove(),2000)});bump(Math.min(1,Math.abs(d)/400+.3))}
-function count(from,to){const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/650),e=1-(1-k)**3,v=from+(to-from)*e;$('tot').textContent=$('mtot').textContent=usd(rnd(v)||0);if(k<1)requestAnimationFrame(f)})(t0)}
+function count(from,to){const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/650),e=1-(1-k)**3,v=from+(to-from)*e;$('tot').textContent=$('mtot').textContent=usd(rnd(v)||0);$('tot').classList.toggle('lg',v>=995);if(k<1)requestAnimationFrame(f)})(t0)}
 function update(){const r=calc();if(r.tot!==last){toast(r.tot-last);count(last,r.tot);last=r.tot}
  $('per').textContent=!r.tot?'elegí qué video querés':(r.plan?'por mes':'total')+(r.n>1?` · ${usd(r.unit)} cada video`:'');
- $('lines').innerHTML='';r.L.forEach(l=>{const d=document.createElement('div');const a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent=(l[1]<0?'− ':'')+usd(Math.abs(l[1]));d.append(a,b);$('lines').appendChild(d)});
- const txt='Hola! Quiero cotizar un video:\n'+Q.map((q,i)=>A[i]==null||(q.multi&&!A[i].length)?'':`• ${q.k}: ${q.multi?A[i].map(j=>EX[j][0]).join(', '):q.o[A[i]][0]}`).filter(Boolean).join('\n')+`\nPrecio estimado: ${usd(r.tot)}`;
+ const hs=r.hrs?`≈ ${r.hrs} horas de trabajo`:'';$('hrs').textContent=hs;$('mlab').textContent=r.hrs?`≈ ${r.hrs} h de trabajo`:'precio estimado';$('lines').innerHTML='';r.L.forEach(l=>{const d=document.createElement('div');const a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent=(l[1]<0?'− ':'')+usd(Math.abs(l[1]));d.append(a,b);$('lines').appendChild(d)});
+ const txt='Hola! Quiero cotizar un video:\n'+Q.map((q,i)=>A[i]==null||(q.multi&&!A[i].length)?'':`• ${q.k}: ${q.multi?A[i].map(j=>EX[j][0]).join(', '):q.o[A[i]][0]}`).filter(Boolean).join('\n')+`\nPrecio estimado: ${usd(r.tot)}`+(r.hrs?`\nTrabajo estimado: ${r.hrs} horas`:'');
  $('wa').href=$('wa2').href='https://wa.me/5491134492100?text='+encodeURIComponent(txt)}
 function steps(){const el=$('steps');el.textContent='';const first=A.findIndex(a=>a==null),reach=first<0?Q.length:first;
  Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.className='st'+(i===cur?' cur':A[i]!=null&&i!==cur?' done':'');b.disabled=i>reach;b.innerHTML='<i></i>';const s=document.createElement('span');s.textContent=(i+1)+' '+q.t;b.appendChild(s);b.title=q.t;b.onclick=()=>{cur=i;render()};el.appendChild(b)})}
@@ -129,7 +129,7 @@ function focusCard(){if(!render.ready){render.ready=1;return}const r=document.qu
 function render(){steps();setTimeout(focusCard,0);const ask=$('ask');ask.textContent='';const w=document.createElement('div');w.className='anim';ask.appendChild(w);
  if(cur>=Q.length){w.innerHTML='<div class="qh"><span class="lab">Listo</span><h2>Este es tu pedido</h2><p>Tocá cualquier línea si querés cambiarla.</p></div>';const sm=document.createElement('div');sm.className='sum';
   Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';const a=document.createElement('span'),v=document.createElement('span'),e=document.createElement('em');a.textContent=q.t;v.textContent=label(i);e.textContent='cambiar';b.append(a,v,e);b.onclick=()=>{cur=i;render()};sm.appendChild(b)});w.appendChild(sm);
-  const f=document.createElement('div');f.className='fin';const big=document.createElement('div');big.className='big';big.textContent=usd(calc().tot);const g=document.createElement('a');g.className='go';g.textContent='Enviar por WhatsApp';g.href=$('wa').href;g.target='_blank';g.rel='noopener';f.append(big,g);w.appendChild(f);
+  const f=document.createElement('div');f.className='fin';const big=document.createElement('div');big.className='big';big.textContent=usd(calc().tot);const hh=document.createElement('div');hh.className='per';hh.textContent=calc().hrs?`≈ ${calc().hrs} horas de trabajo`:'';const g=document.createElement('a');g.className='go';g.textContent='Enviar por WhatsApp';g.href=$('wa').href;g.target='_blank';g.rel='noopener';f.append(big,hh,g);w.appendChild(f);
   const nv=document.createElement('div');nv.className='nav';const bk=document.createElement('button');bk.type='button';bk.className='bk';bk.textContent='← Atrás';bk.onclick=()=>{cur=Q.length-1;render()};nv.appendChild(bk);w.appendChild(nv);return}
  const q=Q[cur];const h=document.createElement('div');h.className='qh';const l=document.createElement('span');l.className='lab';l.textContent=`Paso ${cur+1} de ${Q.length} · ${q.t}`;const t=document.createElement('h2');t.textContent=q.p;const p=document.createElement('p');p.textContent=q.h;h.append(l,t,p);w.appendChild(h);
  const ops=document.createElement('div');ops.className='ops'+(q.pics?' pics':'')+(q.multi?' multi':'');const sel=q.multi?new Set(A[cur]||[]):null;
