@@ -115,12 +115,14 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 {
 const ALL=[
  ['c-fernet','Fernet','anuncio publicitario',0],
+ ['informe-manual','Ciudad futura','cortometraje',0],
+ ['telefono','Teléfono errante','cortometraje animado',1],
  ['historia','Prócer antes y después','cine histórico',0],['inf-sanmartin','San Martín','informe documental',0],['inf-9julio','9 de Julio','informe',0],
- ['informe-manual','Ciudad futura','cortometraje',0],['mapas','Rutas','mapa animado',2],['informe-guerra','Guerra','mapa animado',2],
+ ['mapas','Rutas','mapa animado',2],['informe-guerra','Guerra','mapa animado',2],
  ['botella','Botella','anuncio publicitario',1],['ad-holograma','Holograma','anuncio publicitario',1],['ad-freidora','Freidora','anuncio publicitario',1]];
 const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
 const L=ALL;
-const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella','c-fernet']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
+const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella','c-fernet','telefono']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
 const $=id=>document.getElementById(id);
 $('ct').textContent='/ '+String(L.length).padStart(3,'0');
 const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ0123456789';
