@@ -36,7 +36,7 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 .qh{margin-bottom:16px}.qh h2{margin:6px 0 4px;font:500 clamp(20px,2.4vw,28px)/1.15 var(--fu);letter-spacing:-.01em;text-wrap:balance}
 .qh p{margin:0;color:var(--mut);font-size:13px}
 .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.ops.pics{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ops.pics{grid-template-columns:repeat(6,minmax(0,1fr))}.ops.pics .op{grid-column:span 2}.ops.pics .op:nth-child(n+4){grid-column:span 3}
 .op{position:relative;font:inherit;color:var(--ink);text-align:left;background:#0a1a16;border:1px solid var(--line);border-radius:14px;padding:16px 44px 16px 16px;cursor:pointer;display:grid;gap:4px;align-content:start;min-height:74px;transition:border-color .2s,background .2s,transform .2s}
 .op:hover{border-color:var(--neon);transform:translateY(-2px)}
 .op b{font:500 15px/1.25 var(--fu);letter-spacing:-.01em}.op small{color:var(--mut);font-size:12px}
@@ -46,7 +46,7 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 .op[aria-pressed=true] .ck{background:var(--neon);border-color:var(--neon)}.op[aria-pressed=true] .ck:after{content:"✓";font-weight:700}
 .op .im{margin:-16px -44px 10px -16px;aspect-ratio:16/9;border-radius:13px 13px 0 0;overflow:hidden;background:#000}
 .op .im img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .3s}.op:hover .im img,.op[aria-pressed=true] .im img{opacity:1}
-.op.pic .ck{top:auto;bottom:16px}
+.op.pic .ck{top:auto;bottom:16px}.op.pic{overflow:hidden;padding-right:16px;grid-template-columns:minmax(0,1fr)}.op.pic .im{margin-right:-16px}.op.pic small{padding-right:30px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 .bk{font:700 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;background:none;border:0;color:var(--mut);cursor:pointer;padding:12px 0}.bk:hover{color:var(--ink)}
 .go{font:700 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;border-radius:30px;border:1px solid var(--neon);background:var(--neon);color:#00140c;cursor:pointer;text-decoration:none;display:inline-block}
@@ -71,7 +71,7 @@ h1{margin:10px 0 6px;font:900 clamp(28px,4.6vw,60px)/.98 var(--fu);text-transfor
 @media(max-width:900px){main{grid-template-columns:1fr}.side{position:static}.price .lines{display:none}
  .mb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(2,6,5,.95);border-top:1px solid rgba(0,255,156,.4)}
  .mb b{font:900 24px var(--fu);color:var(--neon)}.mb .toasts{right:16px;top:-6px}.side .price,.side .wa{display:none}}
-@media(max-width:600px){.top{background:rgba(2,6,5,.96)}.steps{gap:4px}.st span{display:none}.ops,.ops.pics{grid-template-columns:1fr 1fr}.ops.pics .op:last-child:nth-child(odd){grid-column:1/-1}.op{padding:12px 36px 12px 12px;min-height:64px}.op b{font-size:13px}.op .ck{right:10px;top:12px}.op .im{margin:-12px -36px 8px -12px}.op.pic .ck{bottom:12px}.sum button span:first-child{min-width:74px}.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}}
+@media(max-width:600px){.top{background:rgba(2,6,5,.96)}.steps{gap:4px}.st span{display:none}.ops,.ops.pics{grid-template-columns:1fr 1fr}.ops.pics .op,.ops.pics .op:nth-child(n+4){grid-column:auto}.ops.pics .op:last-child:nth-child(odd){grid-column:1/-1}.ops.pics .op:last-child:nth-child(odd) .im{aspect-ratio:21/9}.op{padding:12px 36px 12px 12px;min-height:64px}.op b{font-size:13px}.op .ck{right:10px;top:12px}.op .im{margin:-12px -36px 8px -12px}.op.pic .ck{bottom:12px}.op.pic{padding-right:12px}.op.pic .im{margin-right:-12px}.sum button span:first-child{min-width:74px}.menu{font-size:10px;gap:5px}.mk{display:none}.top{justify-content:center}}
 </style>
 
 <div class="eq" id="eq" aria-hidden="true"></div>
