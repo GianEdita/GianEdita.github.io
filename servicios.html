@@ -124,6 +124,14 @@ pns.forEach(()=>dots.appendChild(document.createElement('i')));
 function mode(){hz=mq.matches;document.body.classList.toggle('hz',hz);if(!hz)tr.scrollLeft=0}mode();mq.addEventListener('change',mode);
 const go=d=>tr.scrollTo({left:(Math.round(tr.scrollLeft/innerWidth)+d)*innerWidth,behavior:'smooth'});swl.onclick=()=>go(-1);swr.onclick=()=>go(1);
 tr.addEventListener('wheel',e=>{if(!hz||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();clearTimeout(tr.wt);if(tr.wl)return;tr.wl=1;go(e.deltaY>0?1:-1);tr.wt=setTimeout(()=>tr.wl=0,450)},{passive:false});
+/* PC: un giro = un panel, siempre queda fijo */
+const NP=pns.length-1,pY=k=>{const len=st.offsetHeight-innerHeight;return st.offsetTop+(k<=0?0:k>=NP?1:(k+.15)*.96/NP)*len};
+const nearP=()=>{let b=0;for(let k=0;k<=NP;k++)if(Math.abs(pY(k)-scrollY)<Math.abs(pY(b)-scrollY))b=k;return b};
+let pg=0,lw=0,ls=0,inStage=()=>scrollY<=pY(NP)+2;
+const stepP=d=>{pg=Math.max(0,Math.min(NP,(performance.now()-ls<900?pg:nearP())+d));ls=performance.now();scrollTo({top:pY(pg),behavior:'smooth'})};
+addEventListener('wheel',e=>{if(hz||e.ctrlKey)return;const dy=e.deltaY*(e.deltaMode===1?40:1);if(!inStage()||(dy>0&&nearP()===NP&&performance.now()-ls>900&&scrollY>=pY(NP)-2))return;e.preventDefault();const n=performance.now(),gap=n-lw;lw=n;if(Math.abs(dy)<3)return;if(gap>180||(n-ls>1100&&Math.abs(dy)>40))stepP(Math.sign(dy))},{passive:false});
+addEventListener('keydown',e=>{if(hz||!inStage())return;const f=['ArrowDown','ArrowRight','PageDown',' '].includes(e.key),b=['ArrowUp','ArrowLeft','PageUp'].includes(e.key);if(f||b){e.preventDefault();stepP(f?1:-1)}});
+let sto;addEventListener('scroll',()=>{clearTimeout(sto);sto=setTimeout(()=>{if(hz||performance.now()-ls<900||!inStage())return;const k=nearP();pg=k;if(Math.abs(scrollY-pY(k))>3)scrollTo({top:pY(k),behavior:'smooth'})},220)},{passive:true});
 let teased=false;function tease(){if(teased||!hz)return;teased=true;setTimeout(()=>{tr.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>tr.scrollTo({left:0,behavior:'smooth'}),520)},900)}tease();mq.addEventListener('change',tease);
 function frame(){const N=pns.length-1,vw=innerWidth;let pos;
  if(hz){pos=clamp(tr.scrollLeft/vw,0,N);cur=pos/N;const k=Math.round(pos);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k));swl.classList.toggle('on',pos>.3);swr.classList.toggle('off',pos>N-.3);if(pos>.5)swh.style.opacity=0}
