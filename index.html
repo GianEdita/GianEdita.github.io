@@ -102,7 +102,7 @@ body{background:var(--bg);color:var(--ink);font:400 11px var(--fm);overscroll-be
 <nav class="ui menu"><a href="#" id="go0">trabajos</a><i>/</i><a href="servicios.html" target="_blank" rel="noopener">servicios</a><i>/</i><a href="cotiza.html" target="_blank" rel="noopener">cotizá</a><i>/</i><a href="contacto.html" target="_blank" rel="noopener">contacto</a></nav>
 <div class="ui mark" id="mark">GIANEDITA</div>
 <div class="ui count"><b id="cn">000</b><br><span id="ct"></span></div>
-<div class="ui hint" id="hint">scrolleá para avanzar</div>
+<div class="ui hint" id="hint">tocá GIANEDITA para entrar</div>
 <div class="ui cat" id="cat">producción audiovisual</div>
 <div class="ui bar" id="bar"></div>
 
@@ -122,7 +122,7 @@ const mobile=matchMedia('(max-width:640px), (pointer:coarse)').matches;
 const L=ALL;
 const HQ=new Set(['inf-sanmartin','inf-9julio','mapas','botella','c-fernet']);const VS=(f,big)=>((big||!mobile)&&HQ.has(f)?'v/hq/':'v/')+f+'.mp4';
 const $=id=>document.getElementById(id);
-$('ct').textContent='/ '+String(L.length).padStart(3,'0');if(mobile)$('hint').textContent='deslizá para avanzar';
+$('ct').textContent='/ '+String(L.length).padStart(3,'0');
 const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ0123456789';
 const PAL=['#00FF9C','#39FF88','#3FD8C2','#00E5A0','#7CFFB2','#14F1D9'];
 
@@ -209,7 +209,9 @@ const tend=()=>{if(!touching)return;touching=false;iv=0;const dy=y0-(ty??y0),dt=
 $('go0').onclick=e=>{e.preventDefault();target=0};
 
 const view=$('view'),vv=$('vv');
-field.addEventListener('click',e=>{if(mov>12){mov=0;return}if(cur<600){wave(e.clientX,e.clientY);tapped=true;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
+const onLogo=(x,y)=>{if(cur>=600)return false;const r=lc.getBoundingClientRect();return x>r.left+r.width*.03&&x<r.right-r.width*.03&&y>r.top+r.height*.18&&y<r.bottom-r.height*.18};
+addEventListener('pointermove',e=>{field.style.cursor=onLogo(e.clientX,e.clientY)?'pointer':''});
+field.addEventListener('click',e=>{if(mov>12){mov=0;return}if(onLogo(e.clientX,e.clientY)){wave(e.clientX,e.clientY);setTimeout(()=>step(1),180);return}if(cur<600){wave(e.clientX,e.clientY);tapped=true;return}const el=e.target.closest('.card');if(!el)return;const c=cards.find(k=>k.el===el);
  vv.src=VS(c.f,1);vv.muted=false;$('vt').textContent=c.cat.toUpperCase()+' · '+c.name;view.hidden=false;vv.play().catch(()=>{})});
 const closeV=()=>{vv.pause();view.hidden=true};$('vx').onclick=closeV;view.addEventListener('click',e=>{if(e.target===view)closeV()});addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
@@ -230,7 +232,7 @@ function frame(now){if(!touching&&Math.abs(iv)>.6){push(iv);iv*=.935}else if(!to
  if(best>=0&&cur>500){$('cn').textContent=String(best+1).padStart(3,'0');$('cat').textContent=cards[best].cat}else{$('cn').textContent='000';$('cat').textContent='producción audiovisual'}
  const bb=best>=0&&cur>500?best:-1;if(bb!==lastBest){lastBest=bb;$('big').textContent=bb<0?'':String(bb+1).padStart(2,'0')}
  const vel=Math.abs(target-cur);rc.style.opacity=(.07+Math.min(.28,vel/2500)).toFixed(3);
- $('bar').style.width=(cur/END*100)+'%';$('end').classList.toggle('show',cur>END-SP*.5);$('hint').classList.toggle('on',tapped&&cur<200);
+ $('bar').style.width=(cur/END*100)+'%';$('end').classList.toggle('show',cur>END-SP*.5);$('hint').classList.toggle('on',tapped&&cur<200);$('tap').style.visibility=cur<600?'hidden':'';
  drawLogo(now);drawFx(now,Math.max(0,1-cur/600));requestAnimationFrame(frame)}
 Promise.all([document.fonts.load('900 100px Unbounded'),document.fonts.load('700 16px "JetBrains Mono"')]).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{buildLogo();addEventListener('resize',buildLogo);requestAnimationFrame(frame)});
 }
