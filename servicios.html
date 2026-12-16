@@ -23,8 +23,10 @@ a{color:inherit}
 .track{position:absolute;inset:0;display:flex;will-change:transform}
 .pn{position:relative;flex:none;width:100vw;height:100%;overflow:hidden;background:var(--bg)}
 .pn .bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
-.pn .blur{filter:blur(28px) saturate(1.2);opacity:.75;transform:scale(1.2)}
-.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 20%,transparent 38%,rgba(0,0,0,.92) 100%),rgba(2,6,5,.8);pointer-events:none}
+.pn .blur{filter:blur(28px) saturate(1.2);opacity:.2;transform:scale(1.2)}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 20%,transparent 38%,rgba(0,0,0,.92) 100%);pointer-events:none}
+.pn.full:after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 22%,transparent 40%,rgba(0,0,0,.9) 100%),rgba(0,0,0,.45)}
+@media(max-width:760px){.pn.fit .bg{inset:calc(15svh + env(safe-area-inset-top,0px)) 0 auto 0;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transform:none!important}}
 .phones{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:2.5vw;padding-bottom:12svh;z-index:1}
 .phones div{position:relative;height:56svh;aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.6)}
 .phones.one div{height:64svh;box-shadow:0 0 0 2px var(--neon),0 0 40px rgba(0,255,156,.4)}.phones div:nth-child(2){height:64svh;box-shadow:0 0 0 2px var(--neon),0 0 40px rgba(0,255,156,.4)}
@@ -42,7 +44,7 @@ a{color:inherit}
 .end{display:grid;place-content:center;text-align:center;gap:22px;padding:0 max(20px,6vw)}
 .end .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
 .end .mosaic img{width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(1.1);opacity:.55;transform:scale(1.1)}
-.end:after{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.2)),rgba(2,6,5,.8)}
+.end:after{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.2)),rgba(0,0,0,.45)}
 .end .c{position:relative;z-index:2;display:grid;gap:20px;justify-items:center}
 .end h2{margin:0;font:900 clamp(30px,6vw,84px)/.95 var(--fu);text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)}.end h2 em{font-style:normal;color:var(--neon)}
 .end p{margin:0;color:var(--mut);max-width:44ch}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -92,19 +94,17 @@ body.hz .swh b{display:inline-block;animation:nd 1.2s ease-in-out infinite}@keyf
 <div class="hud"><b id="now">01</b><span>/ 05</span><span class="bar"><i id="bar"></i></span><span id="cat">servicios</span></div>
 <div class="hint" id="hint">scrolleá →</div><button class="sw l" id="swl" type="button" aria-label="Anterior">←</button><button class="sw r" id="swr" type="button" aria-label="Siguiente">→</button><div class="swh" id="swh">deslizá <b>→</b></div><div class="dots" id="dots"></div>
 <div class="track" id="tr">
- <article class="pn" data-cat="cortometrajes"><img class="bg blur" src="v/telefono.jpg" alt="">
+ <article class="pn" data-cat="cortometrajes"><img class="bg blur" src="v/telefono.jpg" alt="" data-v="v/telefono.mp4">
   <div class="phones one"><div><img src="v/telefono.jpg" alt="Cortometraje animado Teléfono errante" data-v="v/telefono.mp4"></div></div>
   <div class="tx"><h2>Cortometrajes</h2><div class="pr"><small>desde</small>USD 180</div><p>Historias animadas con personajes y mundo propio.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="documentales"><img class="bg blur" src="v/inf-sanmartin.jpg" alt="">
-  <div class="frame"><img src="v/inf-sanmartin.jpg" alt="Documental San Martín" data-v="v/inf-sanmartin.mp4"></div>
+ <article class="pn full" data-cat="documentales"><img class="bg" src="v/inf-sanmartin.jpg" alt="Documental San Martín" data-v="v/inf-sanmartin.mp4">
   <div class="tx"><h2>Documentales</h2><div class="pr"><small>desde</small>USD 85</div><p>Historias reales contadas con imágenes de película.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="anuncios"><img class="bg blur" src="v/ad-freidora.jpg" alt="">
+ <article class="pn" data-cat="anuncios"><img class="bg blur" src="v/ad-freidora.jpg" alt="" data-v="v/ad-freidora.mp4">
   <div class="phones"><div><img src="v/ad-holograma.jpg" alt="Anuncio holograma" data-v="v/ad-holograma.mp4"></div><div><img src="v/ad-freidora.jpg" alt="Anuncio freidora" data-v="v/ad-freidora.mp4"></div><div><img src="v/botella.jpg" alt="Anuncio botella" data-v="v/botella.mp4"></div></div>
   <div class="tx"><h2>Anuncios</h2><div class="pr"><small>desde</small>USD 50</div><p>Videos cortos que frenan el scroll y venden.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="mapas animados"><img class="bg blur" src="v/mapas.jpg" alt="">
-  <div class="frame"><img src="v/mapas.jpg" alt="Mapa animado" data-v="v/mapas.mp4"></div>
+ <article class="pn full fit" data-cat="mapas animados"><img class="bg" src="v/mapas.jpg" alt="Mapa animado" data-v="v/mapas.mp4">
   <div class="tx"><h2>Mapas animados</h2><div class="pr"><small>desde</small>USD 100</div><p>Rutas, batallas y datos que se dibujan solos.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
- <article class="pn" data-cat="cine histórico"><img class="bg blur" src="v/img/recreado.jpg" alt="">
+ <article class="pn" data-cat="cine histórico"><img class="bg blur" src="v/cine-mov.jpg" alt="" data-v="v/cine-mov.mp4">
   <div class="duo" id="duo"><div class="stk"><div class="pair on"><figure><img src="v/img/archivo.jpg" width="720" height="960" style="max-height:min(calc(100% - 34px),960px)" alt="Foto de archivo del prócer"><figcaption>Foto de archivo</figcaption></figure><span class="ar">→</span><figure class="new"><img src="v/img/personaje.jpg" width="1376" height="768" style="max-height:min(calc(100% - 34px),768px)" alt="Personaje recreado"><figcaption>Personaje recreado</figcaption></figure></div>
   <div class="pair"><figure><img src="v/img/retrato.jpg" width="443" height="580" style="max-height:min(calc(100% - 34px),580px)" alt="Retrato original"><figcaption>Retrato original</figcaption></figure><span class="ar">→</span><figure class="new"><img src="v/img/recreado.jpg" width="1024" height="1024" style="max-height:min(calc(100% - 34px),1024px)" alt="Retrato recreado"><figcaption>Retrato recreado</figcaption></figure></div></div><span class="ar eqs">=</span><figure class="mov"><video src="v/cine-mov.mp4" poster="v/cine-mov.jpg" muted loop autoplay playsinline preload="metadata"></video><figcaption>En movimiento</figcaption></figure></div>
   <div class="tx"><h2>Cine histórico</h2><div class="pr"><small>desde</small>USD 140</div><p>Próceres y escenas de época que vuelven a la vida.</p><a class="btn lc" href="#" target="_blank" rel="noopener">Cotizar</a></div></article>
@@ -113,7 +113,7 @@ body.hz .swh b{display:inline-block;animation:nd 1.2s ease-in-out infinite}@keyf
 </div></div></section>
 
 <script>
-/* alta calidad en PC */if(!matchMedia('(max-width:640px), (pointer:coarse)').matches)document.querySelectorAll('[data-v]').forEach(e=>{const m=e.dataset.v.match(/^v\/(inf-sanmartin|inf-9julio|mapas|botella|telefono)\.mp4$/);if(m)e.dataset.v='v/hq/'+m[1]+'.mp4'});
+/* alta calidad en PC */if(!matchMedia('(max-width:640px), (pointer:coarse)').matches)document.querySelectorAll('[data-v]:not(.blur)').forEach(e=>{const m=e.dataset.v.match(/^v\/(inf-sanmartin|inf-9julio|mapas|botella|telefono)\.mp4$/);if(m)e.dataset.v='v/hq/'+m[1]+'.mp4'});
 
 {
 {const ps=document.querySelectorAll('#duo .stk .pair');let k=0;setInterval(()=>{ps[k].classList.remove('on');k=(k+1)%ps.length;ps[k].classList.add('on')},4500)}

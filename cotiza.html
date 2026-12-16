@@ -23,6 +23,8 @@ h1{margin:0 0 22px;font:600 26px/1.2 var(--fs);letter-spacing:-.01em}
 .sec{margin:0 0 8px;font:400 13px var(--fm);color:var(--mut)}
 .grp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:26px}
 .op{position:relative;display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.op>*{position:relative;z-index:1}.op .ej{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.1;border-radius:inherit;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 62%,transparent 88%);mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 62%,transparent 88%)}
+.op{overflow:hidden}
 .op:hover{border-color:rgba(230,242,238,.3)}
 .op[aria-checked=true]{border-color:var(--neon);background:#0b1a14;box-shadow:0 8px 28px rgba(0,255,156,.08)}
 .rd{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(230,242,238,.45);display:grid;place-items:center}
@@ -68,14 +70,14 @@ label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
 const LINKS={ser:'servicios.html',con:'contacto.html'};document.getElementById('ls').href=LINKS.ser;document.getElementById('lk').href=LINKS.con;
 const RATE=10,MARG=.25,FEE=.1,TOOLS=5,MP={kling:.12,seed:.38};
 const rnd=n=>n<100?Math.round(n/5)*5:Math.round(n/10)*10,pr=(h,ai)=>(h*RATE+ai)*(1+MARG)/(1-FEE);
-const STY=[{n:'Anuncio para redes',s:'Para Instagram, TikTok o Meta',hF:2,h30:2,ai:.3,m:'kling'},{n:'Informe o explicativo',s:'Un tema explicado con imágenes',hF:3,h30:5,ai:.5,m:'kling'},{n:'Mapas animados',s:'Rutas y datos en movimiento',hF:4,h30:6,ai:.1,m:'kling'},{n:'Cine histórico',s:'Escenas de época recreadas',hF:4,h30:8,ai:1,m:'seed'},{n:'Cortometraje',s:'Una historia con personajes',hF:6,h30:10,ai:.8,m:'seed'}];
+const STY=[{e:'v/ad-freidora',n:'Anuncio para redes',s:'Para Instagram, TikTok o Meta',hF:2,h30:2,ai:.3,m:'kling'},{e:'v/inf-sanmartin',n:'Informe o explicativo',s:'Un tema explicado con imágenes',hF:3,h30:5,ai:.5,m:'kling'},{e:'v/mapas',n:'Mapas animados',s:'Rutas y datos en movimiento',hF:4,h30:6,ai:.1,m:'kling'},{e:'v/cine-mov',n:'Cine histórico',s:'Escenas de época recreadas',hF:4,h30:8,ai:1,m:'seed'},{e:'v/telefono',n:'Cortometraje',s:'Una historia con personajes',hF:6,h30:10,ai:.8,m:'seed'}];
 const hv=(s,d)=>s.hF+s.h30*d/30,vc=(s,d)=>rnd(pr(hv(s,d),d*s.ai*MP[s.m]*3+TOOLS));
 const DUR=[['15 s',15],['30 s',30],['1 min',60],['2 min',120],['5 min',300]];
 const QTY=[['1 video','Pago único',1],['3 videos','−10% cada uno',3],['5 videos','−20% cada uno',5],['10 videos','−25% cada uno',10]];
 const S={t:0,d:0,n:0};const $=id=>document.getElementById(id),usd=n=>'USD '+Math.round(n).toLocaleString('es-AR');
 const unit=(t,d,n)=>{const u=vc(STY[t],DUR[d][1])*(1-Math.min(.25,(QTY[n][2]-1)*.05));return u<100?Math.round(u):rnd(u)};
 function card(g,i,key,name,sub){const b=document.createElement('button');b.type='button';b.className='op';b.setAttribute('role','radio');b.innerHTML='<span class="rd"></span><span class="tx"><b></b><small></small></span><span class="pr"><b></b><span></span></span>';b.querySelector('.tx b').textContent=name;b.querySelector('.tx small').textContent=sub;b.onclick=()=>{S[key]=i;draw()};g.appendChild(b);return b}
-const T=STY.map((s,i)=>card($('gt'),i,'t',s.n,s.s)),N=QTY.map((q,i)=>card($('gn'),i,'n',q[0],q[1]));
+const T=STY.map((s,i)=>{const b=card($('gt'),i,'t',s.n,s.s),v=document.createElement('video');v.className='ej';v.src=s.e+'.mp4';v.poster=s.e+'.jpg';v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.setAttribute('aria-hidden','true');b.prepend(v);return b}),N=QTY.map((q,i)=>card($('gn'),i,'n',q[0],q[1]));
 const D=DUR.map((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.textContent=d[0];b.onclick=()=>{S.d=i;draw()};$('gd').appendChild(b);return b});
 function draw(){
  T.forEach((b,i)=>{b.setAttribute('aria-checked',i===S.t);b.querySelector('.pr b').textContent=usd(vc(STY[i],DUR[S.d][1]));b.querySelector('.pr span').textContent='por '+DUR[S.d][0]});
